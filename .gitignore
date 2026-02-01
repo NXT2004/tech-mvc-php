@@ -1,0 +1,13 @@
+.idea/
+.phpstorm.meta.php
+.env.local
+/node_modules/
+/web/uploads/
+/public/build/
+
+*.log
+*.sqlite
+*.bak
+*.tmp
+
+tmp_*
