@@ -5,7 +5,7 @@ class DB
     private $host = "localhost";
     private $user = "root";
     private $pass = "";
-    private $dbName = "website_fruits";
+    private $dbName = "website_wood";
     protected $db;
     /**
      * Thiết lập kết nối DB khi khởi tạo

@@ -1,6 +1,7 @@
-# Trang web bán hoa quả tươi online mang thương hiệu VFresh Fruits - MVC (PHP thuần)
+# Trang web bán thiết bị công nghệ thông tin mang thương hiệu TechCome - MVC (PHP thuần)
 
-Tổng quan: Là một project web thương mại điện tử nhỏ được xây bằng PHP thuần (không dùng framework lớn). Mục tiêu của repo là làm ví dụ/ứng dụng demo cho quản lý sản phẩm, giỏ hàng, đơn hàng, người dùng và tích hợp thanh toán VNPAY.
+Tổng quan:
+ Là một project web thương mại điện tử nhỏ được xây bằng PHP thuần (không dùng framework lớn). Mục tiêu của repo là làm ví dụ/ứng dụng demo cho quản lý sản phẩm, giỏ hàng, đơn hàng, người dùng và tích hợp thanh toán VNPAY.
 
 Yêu cầu công nghệ chính:
 - PHP (thuần) + Composer
@@ -54,16 +55,16 @@ Tài khoản admin:
 2.Chỉnh sửa cấu hình DB trong app/DB.php nếu cần.
 3.Truy cập vào các site sau để mở trang client hoặc admin:
 - Trang quản trị: 
-http://localhost//php-mvc-fruit/Admin/show
-https://jolanda-playful-scarlette.ngrok-free.dev/php-mvc-fruit/Admin/show
+http://localhost//wood-mvc-php/Admin/show
+https://jolanda-playful-scarlette.ngrok-free.dev/wood-mvc-php/Admin/show
 
 - Trang người dùng: 
-http://localhost//php-mvc-fruit/Home/show
-https://jolanda-playful-scarlette.ngrok-free.dev/php-mvc-fruit/Home/show
+http://localhost//wood-mvc-php/Home/show
+https://jolanda-playful-scarlette.ngrok-free.dev/wood-mvc-php/Home/show
 --------------------------------------------------------
 - web id store: https://myaccount.google.com/apppasswords
 - web ngrok: https://dashboard.ngrok.com/
 - web testvnpay: https://sandbox.vnpayment.vn/devreg/
 -------------------------------------------------------
 ->sửa config(vnpay-app), db.php(app).
-===============================================================
+==================================================================================

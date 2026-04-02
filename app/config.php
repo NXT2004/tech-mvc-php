@@ -65,14 +65,14 @@ if (php_sapi_name() === 'cli' || (isset($_SERVER['HTTP_HOST']) && php_sapi_name(
     define('APP_BASE', '//' . trim($app_base, '/'));
 } else {
     // Fallback for non-web contexts
-    define('APP_URL', 'http://localhost/php-mvc-fruit');
+    define('APP_URL', 'http://localhost/wood-mvc-php');
 }
 
 define('SMTP_HOST', 'smtp.gmail.com');
 define('SMTP_PORT', 587);
 define('SMTP_USER', 'xuantu6824@gmail.com');
-define('SMTP_PASS', 'frni sgbn ednq ekjz');
+define('SMTP_PASS', 'nvax jrhx lhlx whjq');
 define('SMTP_SECURE', 'tls');
 define('MAIL_FROM', 'info@mail.com');
-define('MAIL_FROM_NAME', 'VFresh Fruits Shop');
+define('MAIL_FROM_NAME', 'TechCome Shop');
 
