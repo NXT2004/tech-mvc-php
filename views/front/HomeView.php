@@ -131,20 +131,28 @@ $renderPostCard = function($post) {
                         </div>
                     </div>
                 </section>
-            <?php elseif ($type === 'product_list'):
-                $products = $module['products'] ?? [];
-                $mode = $module['config']['mode'] ?? 'grid';
-                $title = $module['title'] ?? 'Danh sách sản phẩm';
+                <?php elseif ($type === 'product_list'):
+                    $products = $module['products'] ?? [];
+                    $mode = $module['config']['mode'] ?? 'grid';
                 ?>
                 <section class="mb-5 module-block">
                     <div class="module-header mb-3">
                         <div>
-                            <h3 class="h4 title mb-1"><?= htmlspecialchars($title) ?></h3>
+                            <!-- Title -->
+                            <h3 class="h4 title mb-1 fw-bold">Sản phẩm nổi bật</h3>
                         </div>
-                        <a href="<?= htmlspecialchars($viewMoreProductsUrl) ?>" class="btn btn-outline-primary btn-sm">Xem thêm sản phẩm</a>
+
+                        <!-- Button -->
+                        <a href="<?= htmlspecialchars($viewMoreProductsUrl) ?>" class="btn btn-outline-primary btn-sm">
+                            Xem thêm sản phẩm
+                        </a>
                     </div>
+
                     <?php if (empty($products)): ?>
-                        <div class="alert alert-light border">Chưa chọn sản phẩm. Thêm sản phẩm trong trang Quản lý Trang chủ.</div>
+                        <!-- Empty message -->
+                        <div class="alert alert-light border">
+                            Chưa có sản phẩm. Hãy khám phá thêm các sản phẩm đồ gỗ mỹ nghệ hiện đại và bền đẹp
+                        </div>
                     <?php else: ?>
                         <?php if ($mode === 'carousel'): ?>
                             <div class="scroll-row">
@@ -194,21 +202,30 @@ $renderPostCard = function($post) {
                         <?php endif; ?>
                     <?php endif; ?>
                 </section>
-            <?php elseif ($type === 'post_list'):
-                $postsList = $module['posts'] ?? [];
-                $title = $module['title'] ?? 'Danh sách bài viết';
-                $mode = $module['config']['mode'] ?? 'selected';
+                <?php elseif ($type === 'post_list'):
+                    $postsList = $module['posts'] ?? [];
                 ?>
                 <section class="mb-5 module-block">
                     <div class="module-header mb-3">
                         <div>
-                            <h3 class="h4 title mb-1"><?= htmlspecialchars($title) ?></h3>
-                            <div class="text-muted small"><?= $mode === 'latest' ? 'Bài viết mới' : 'Bài viết tuyển chọn' ?></div>
+                            <!-- Title -->
+                            <h3 class="h4 title mb-1 fw-bold">Tạp chí đồ gỗ</h3>
+                            <!-- Subtitle -->
+                            <div class="text-muted small">
+                                Xu hướng thiết kế & cảm hứng nội thất
+                            </div>
                         </div>
-                        <a href="<?= APP_URL ?>/Post/listPosts" class="btn btn-outline-secondary btn-sm">Xem thêm bài viết</a>
+
+                        <!-- Button -->
+                        <a href="<?= APP_URL ?>/Post/listPosts" class="btn btn-outline-secondary btn-sm">
+                            Xem tất cả bộ sưu tập
+                        </a>
                     </div>
+
                     <?php if (empty($postsList)): ?>
-                        <div class="alert alert-light border">Chưa có bài viết nào được thêm.</div>
+                        <div class="alert alert-light border">
+                            Chưa có bộ sưu tập nào được đăng.
+                        </div>
                     <?php else: ?>
                         <div class="row g-3">
                             <?php foreach ($postsList as $post): ?>

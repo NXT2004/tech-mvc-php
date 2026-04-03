@@ -7,7 +7,7 @@ require_once __DIR__ . '/../../../app/Markdown.php';
 //Trang chi tiet bai viet
 $post = $data['post'] ?? null;
 if (!$post) {
-    echo '<div class="container py-4"><div class="alert alert-danger">Bài viết không tìm thấy.</div></div>';
+    echo '<div class="container py-4"><div class="alert alert-danger">Bộ sưu tập không tìm thấy.</div></div>';
     render_footer();
     return;
 }
@@ -37,7 +37,7 @@ $contentHtml = markdown_to_html($post['noiDung'] ?? '');
             <?php endif; ?>
 
             <div class="bg-white p-3 rounded shadow-sm">
-                <?= $contentHtml ?: '<span class="text-muted">Ch’øa cA3 nAÿi dung</span>' ?>
+                <?= $contentHtml ?: '<span class="text-muted">Chưa có nội dung</span>' ?>
             </div>
         </div>
     </div>

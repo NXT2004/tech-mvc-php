@@ -1,7 +1,7 @@
-# Trang web bán thiết bị công nghệ thông tin mang thương hiệu TechCome - MVC (PHP thuần)
+# Trang web bán đồ gỗ mỹ nghệ hiện đại mang thương hiệu WoodFlow - MVC (PHP thuần)
 
 Tổng quan:
- Là một project web thương mại điện tử nhỏ được xây bằng PHP thuần (không dùng framework lớn). Mục tiêu của repo là làm ví dụ/ứng dụng demo cho quản lý sản phẩm, giỏ hàng, đơn hàng, người dùng và tích hợp thanh toán VNPAY.
+ Là một project web thương mại điện tử nhỏ được xây bằng PHP thuần (không dùng framework lớn). Mục tiêu của repo là làm ví dụ/ứng dụng demo cho quản lý sản phẩm, giỏ hàng, đơn hàng, người dùng và tích hợp thanh toán trực tuyến VNPAY của website để tạo cầu nối sản phẩm của doanh nghiệp đến tay người tiêu dùng.
 
 Yêu cầu công nghệ chính:
 - PHP (thuần) + Composer
@@ -46,14 +46,16 @@ Ghi chú cho người phát triển:
 - Kiểm tra `composer.json` nếu cần cập nhật dependency.
 - Các controller chính nằm trong `controllers/`, model tương ứng trong `models/`.
 
-===========Tài khoản quản trị mặc định=================
+-----------------Tài khoản quản trị mặc định--------------
 Tài khoản admin:
 - Username: admin
 - Password: 123456
-====================Cách dùng và chạy code====================
-1.Import sql/website_tu.sql vào MySQL để tạo database và bảng.
-2.Chỉnh sửa cấu hình DB trong app/DB.php nếu cần.
-3.Truy cập vào các site sau để mở trang client hoặc admin:
+
+------------Cách dùng và chạy code==================
+1. Import sql/db.sql trong database vào MySQL để tạo cơ sở dữ liệu và các bảng.
+2. Chỉnh sửa cấu hình DB trong app/DB.php nếu cần.
+-> Chỉnh sửa dữ liệu config(vnpay-app), config(app) theo cá nhân khi mở file chạy code .
+3. Truy cập vào các site sau để mở trang client hoặc admin:
 - Trang quản trị: 
 http://localhost//wood-mvc-php/Admin/show
 https://jolanda-playful-scarlette.ngrok-free.dev/wood-mvc-php/Admin/show
@@ -61,10 +63,11 @@ https://jolanda-playful-scarlette.ngrok-free.dev/wood-mvc-php/Admin/show
 - Trang người dùng: 
 http://localhost//wood-mvc-php/Home/show
 https://jolanda-playful-scarlette.ngrok-free.dev/wood-mvc-php/Home/show
---------------------------------------------------------
-- web id store: https://myaccount.google.com/apppasswords
-- web ngrok: https://dashboard.ngrok.com/
-- web testvnpay: https://sandbox.vnpayment.vn/devreg/
--------------------------------------------------------
-->sửa config(vnpay-app), db.php(app).
-==================================================================================
+
+------------Các công nghệ hỗ trợ dự án xây dựng website----------------
+A. Web Xampp: http://localhost/phpmyadmin
+B. web id store: https://myaccount.google.com/apppasswords
+C. web ngrok: https://dashboard.ngrok.com/
+D. web testvnpay: https://sandbox.vnpayment.vn/devreg/
+
+=============================================================================

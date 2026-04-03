@@ -14,7 +14,7 @@ $contentHtml = $page ? markdown_to_html($page['content'] ?? '') : '';
             <?= $contentHtml ?: '<span class="text-muted">Chưa có nội dung.</span>' ?>
         </div>
     <?php else: ?>
-        <div class="alert alert-info">Chưa có trang thông tin nào. Vào quản trị &gt; Trang để thêm.</div>
+        <div class="alert alert-info">Hiện chưa có thông tin nào được cập nhật. Vui lòng quý khách quay lại sau!</div>
     <?php endif; ?>
 </div>
 

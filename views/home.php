@@ -48,26 +48,26 @@ if (!function_exists('render_footer')) {
                                 <img src="<?= htmlspecialchars($logoPath) ?>" alt="Logo" style="height:50px;" class="bg-white p-2 rounded">
                             <?php endif; ?>
                             <div>
-                                <div class="fw-bold fs-6">VFresh Fruits Shop</div>
-                                <div class="text-white-50 small">VFresh Fruits Shop l&agrave; th&#432;&#417;ng hi&#7879;u nh&#7853;p kh&#7849;u tr&aacute;i c&acirc;y uy t&iacute;n h&agrave;ng &#273;&#7847;u Vi&#7879;t Nam v&#7899;i h&#417;n 5 n&#259;m tr&ecirc;n th&#7883; tr&#432;&#7901;ng.</div>
+                                <div class="fw-bold fs-6">WoodFlow</div>
+                                <div class="text-white-50 small">WoodFlow là thương hiệu chuyên cung cấp đồ gỗ mỹ nghệ hiện đại, mang đến những thiết kế tinh tế, bền đẹp và phù hợp với nhiều không gian sống.</div>
                             </div>
                         </div>
                         <ul class="list-unstyled small text-white-50 mb-0">
-                            <li><strong>&#272;&#7883;a ch&#7881;:</strong> H&#224; N&#7897;i, Vi&#7879;t Nam</li>
-                            <li><strong>Email:</strong> info@mail.com</li>
-                            <li><strong>Hotline:</strong> 0123 456 789</li>
+                            <li><strong>&#272;&#7883;a ch&#7881;:</strong> Hà Nội, Việt Nam</li>
+                            <li><strong>Email:</strong> contact@woodflow.vn</li>
+                            <li><strong>Hotline:</strong> 0988 888 888</li>
                         </ul>
                     </div>
                     <div class="col-md-3">
-                        <div class="fw-semibold mb-3">Li&ecirc;n k&#7871;t nhanh</div>
+                        <div class="fw-semibold mb-3">Liên kết nhanh</div>
                         <ul class="list-unstyled text-white-50 small mb-0">
-                            <li class="mb-2"><a class="text-white text-decoration-none" href="#">B&#224;i vi&#7871;t</a></li>
-                            <li class="mb-2"><a class="text-white text-decoration-none" href="#">Th&#244;ng tin</a></li>
-                            <li><a class="text-white text-decoration-none" href="#">Ph&#7843;n h&#7891;i</a></li>
+                            <li class="mb-2"><a class="text-white text-decoration-none" href="#">Bộ sưu tập</a></li>
+                            <li class="mb-2"><a class="text-white text-decoration-none" href="#">Giới thiệu</a></li>
+                            <li><a class="text-white text-decoration-none" href="#">Liên hệ</a></li>
                         </ul>
                     </div>
                     <div class="col-md-4">
-                        <div class="fw-semibold mb-3">Ph&#432;&#417;ng th&#7913;c thanh to&#225;n</div>
+                        <div class="fw-semibold mb-3">Phương thức thanh toán</div>
                         <div class="d-flex flex-wrap gap-2 mb-2">
                             <span class="badge bg-light text-dark border">Visa</span>
                             <span class="badge bg-light text-dark border">MasterCard</span>
@@ -79,7 +79,7 @@ if (!function_exists('render_footer')) {
                     </div>
                 </div>
                 <div class="border-top border-secondary mt-4 pt-3 d-flex justify-content-center text-center small text-white-50 flex-wrap gap-2">
-                    <span>&copy; <?= $year ?> vfreshfruitsshop.vn. All rights reserved.</span>
+                    <span>&copy; <?= $year ?> woodflow.vn. All rights reserved.</span>
                 </div>
             </div>
         </footer>
@@ -174,17 +174,24 @@ if (!function_exists('render_footer')) {
     <header class="top-header">
         <div class="container-fluid py-2">
             <div class="d-flex flex-column flex-md-row align-items-center gap-2">
+                
+                <!-- Hotline -->
                 <div class="flex-md-grow-1 text-md-start text-center">
                     <span class="fw-semibold me-1">Hotline:</span>
-                    <a class="text-decoration-none" href="tel:0123456789">0123456789</a>
+                    <a class="text-decoration-none" href="tel:0988888888">0988 888 888</a>
                 </div>
+
+                <!-- Slogan -->
                 <div class="flex-md-grow-1 text-center small slogan px-2">
-                    Hoa qu&#7843; t&#432;&#417;i ngon m&#7895;i ng&#224;y &ndash; Giao nhanh t&#7853;n c&#7917;a nh&#7853;n li&#7873;n tay
+                    WoodFlow - Nội thất gỗ mỹ nghệ hiện đại, tinh tế cho mọi không gian
                 </div>
+
+                <!-- Email -->
                 <div class="flex-md-grow-1 text-md-end text-center">
                     <span class="fw-semibold me-1">Email:</span>
-                    <a class="text-decoration-none" href="mailto:info@mail.com">info@mail.com</a>
+                    <a class="text-decoration-none" href="mailto:contact@woodflow.vn">contact@woodflow.vn</a>
                 </div>
+
             </div>
         </div>
     </header>
@@ -226,9 +233,9 @@ if (!function_exists('render_footer')) {
                             <?php endif; ?>
                         </div>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="<?= APP_URL ?>/Post/listPosts">Bài viết</a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?= APP_URL ?>/Info/show">Thông tin</a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?= APP_URL ?>/Feedback/show">Phản hồi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= APP_URL ?>/Post/listPosts">Bộ sưu tập</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= APP_URL ?>/Info/show">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= APP_URL ?>/Feedback/show">Liên hệ</a></li>
                 </ul>
                 <form id="navbarSearch" class="d-flex me-3" role="search" action="<?= APP_URL ?>/" method="get">
                     <input type="hidden" name="url" value="Search/index" />
@@ -269,12 +276,12 @@ if (!function_exists('render_footer')) {
         <div class="container hero-banner">
             <div class="f5-hero hero-layout">
                 <div class="hero-copy">
-                    <div class="section-title">Tươi ngon - Sạch sẽ - Nguồn gốc rõ ràng</div>
-                    <h1 class="mt-3">VFresh Fruit - Trái cây sạch mỗi ngày</h1>
-                    <p class="text-muted lead mb-4">Giỏ trái cây tuyển chọn, giao nhanh trong ngày, nhiều ưu đãi lớn cùng Best Friday.</p>
+                    <div class="section-title">Gỗ cao cấp - Thiết kế hiện đại - Hoàn thiện tỉ mỉ</div>
+                    <h1 class="mt-3">WoodFlow - Tinh hoa đồ gỗ hiện đại</h1>
+                    <p class="text-muted lead mb-4">Khám phá bộ sưu tập đồ gỗ mỹ nghệ hiện đại, thiết kế tinh tế, phù hợp cho mọi không gian sống đẳng cấp.</p>
                     <div class="d-flex gap-3 flex-wrap hero-actions">
                         <a class="btn btn-orange btn-lg" href="<?= htmlspecialchars($searchBaseUrl) ?>">Mua ngay</a>
-                        <a class="btn btn-f5 btn-lg" href="<?= APP_URL ?>/Post/listPosts">Khám phá công thức</a>
+                        <a class="btn btn-f5 btn-lg" href="<?= APP_URL ?>/Post/listPosts">Xem bộ sưu tập</a>
                     </div>
                 </div>
                 <div class="hero-visual text-center mt-4 mt-lg-0">

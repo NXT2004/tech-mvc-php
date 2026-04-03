@@ -28,7 +28,7 @@ $buildUrl = function ($pageNum) use ($keyword, $sort, $from, $to, $perPage) {
 ?>
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-        <h2 class="mb-0">Danh sách bài viết</h2>
+        <h2 class="mb-0">Danh sách bộ sưu tập</h2>
         <a href="<?= APP_URL ?>/Home/show" class="btn btn-outline-secondary btn-sm">Về trang chủ</a>
     </div>
 
@@ -63,7 +63,7 @@ $buildUrl = function ($pageNum) use ($keyword, $sort, $from, $to, $perPage) {
     <?php endif; ?>
 
     <?php if (empty($posts)): ?>
-        <div class="alert alert-info">Chưa có bài viết nào được xuất bản.</div>
+        <div class="alert alert-info">Hiện chưa có bộ sưu tập nào. WoodFlow sẽ sớm cập nhật những chia sẻ mới về nội thất và đồ gỗ mỹ nghệ hiện đại.</div>
     <?php else: ?>
         <div class="row g-3">
             <?php foreach ($posts as $post): ?>
