@@ -67,7 +67,7 @@ class ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba
         'WishlistModel' => __DIR__ . '/../..' . '/models/WishlistModel.php',
     );
 
-    public static function getInitializer(ClassLoader $loader)
+    public static function getInitializer(\Composer\Autoload\ClassLoader $loader)
     {
         return static function () use ($loader) {
             foreach (ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba::$prefixDirsPsr4 as $prefix => $dirs) {
