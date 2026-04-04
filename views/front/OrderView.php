@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../app/config.php';
 $order = isset($data['order']) ? $data['order'] : null;
 $details = isset($data['details']) ? $data['details'] : [];
 if (!function_exists('label_order_status')) {
@@ -61,5 +60,3 @@ if (!function_exists('label_order_status')) {
         <a href="<?= APP_URL ?>/Home/show" class="btn btn-primary">Về trang chủ</a>
     <?php endif; ?>
 </div>
-
-<?php render_footer(); ?>

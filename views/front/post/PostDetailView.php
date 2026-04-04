@@ -2,17 +2,14 @@
 if (!isset($data)) {
     $data = [];
 }
-require_once __DIR__ . '/../../../app/config.php';
-require_once __DIR__ . '/../../../app/Markdown.php';
 //Trang chi tiet bai viet
 $post = $data['post'] ?? null;
 if (!$post) {
     echo '<div class="container py-4"><div class="alert alert-danger">Bộ sưu tập không tìm thấy.</div></div>';
-    render_footer();
     return;
 }
 $publishedAt = !empty($post['ngayDang']) ? date('d/m/Y H:i', strtotime($post['ngayDang'])) : '';
-$contentHtml = markdown_to_html($post['noiDung'] ?? '');
+$contentHtml = Markdown::toHtml($post['noiDung'] ?? '');
 ?>
 <div class="container py-4">
     <div class="row justify-content-center">
@@ -42,5 +39,3 @@ $contentHtml = markdown_to_html($post['noiDung'] ?? '');
         </div>
     </div>
 </div>
-
-<?php render_footer(); ?>

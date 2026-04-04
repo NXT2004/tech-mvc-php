@@ -295,5 +295,3 @@ $totalPages = (int)($pagination['total_pages'] ?? 1);
 })();
 </script>
 
-<?php render_footer(); ?>
-

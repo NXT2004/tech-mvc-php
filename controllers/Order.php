@@ -32,8 +32,9 @@ class Order extends Controller
 
             if (empty($email) || empty($receiver) || empty($phone) || empty($address)) {
                 $error = 'Vui lòng nhập đầy đủ thông tin giao hàng.';
-                require_once './views/home.php';
-                $this->view('front/CheckoutView', ['error' => $error]);
+                $this->renderFrontView('front/CheckoutView', ['error' => $error], [
+                    'seoTitle' => 'Thanh toán',
+                ]);
                 return;
             }
 
@@ -102,8 +103,9 @@ class Order extends Controller
                     unset($_SESSION['discount_pending']);
                 }
 
-                require_once './views/home.php';
-                $this->view('front/CheckoutView', ['items' => $items, 'total' => $total, 'discountInfo' => $discountInfo]);
+                $this->renderFrontView('front/CheckoutView', ['items' => $items, 'total' => $total, 'discountInfo' => $discountInfo], [
+                    'seoTitle' => 'Thanh toán',
+                ]);
                 return;
             }
 
@@ -145,8 +147,9 @@ class Order extends Controller
             // Default: COD -> create order immediately with transaction_info='pending'
             $orderId = $orderModel->createOrderWithShipping($userId, $email, $orderCode, $finalTotal, $receiver, $phone, $address, 'pending');
             if (!$orderId) {
-                require_once './views/home.php';
-                $this->view('front/CheckoutView', ['error' => 'Đã có lỗi xảy ra khi tạo đơn hàng. Vui lòng thử lại.']);
+                $this->renderFrontView('front/CheckoutView', ['error' => 'Đã có lỗi xảy ra khi tạo đơn hàng. Vui lòng thử lại.'], [
+                    'seoTitle' => 'Thanh toán',
+                ]);
                 return;
             }
 
@@ -238,8 +241,9 @@ class Order extends Controller
             $discountInfo = ['code' => $_SESSION['discount_pending']['code'], 'amount' => $_SESSION['discount_pending']['amount']];
         }
 
-        require_once './views/home.php';
-        $this->view('front/CheckoutView', ['items' => $items, 'total' => $total, 'discountInfo' => $discountInfo]);
+        $this->renderFrontView('front/CheckoutView', ['items' => $items, 'total' => $total, 'discountInfo' => $discountInfo], [
+            'seoTitle' => 'Thanh toán',
+        ]);
     }
 
     /**
@@ -273,8 +277,9 @@ class Order extends Controller
         }
         unset($d);
 
-        require_once './views/home.php';
-        $this->view('front/OrderSuccessView', ['order' => $order, 'details' => $details]);
+        $this->renderFrontView('front/OrderSuccessView', ['order' => $order, 'details' => $details], [
+            'seoTitle' => 'Đặt hàng thành công',
+        ]);
     }
 
     /**
@@ -294,8 +299,9 @@ class Order extends Controller
         $orderModel = new OrderModel();
         $userId = $_SESSION['user']['id'];
         $orders = $orderModel->getOrdersByUser($userId);
-        require_once './views/home.php';
-        $this->view('front/OrderHistoryView', ['orders' => $orders, 'email' => $_SESSION['user']['email']]);
+        $this->renderFrontView('front/OrderHistoryView', ['orders' => $orders, 'email' => $_SESSION['user']['email']], [
+            'seoTitle' => 'Lịch sử đơn hàng',
+        ]);
     }
 
     /**
@@ -336,8 +342,9 @@ class Order extends Controller
         }
         unset($d);
 
-        require_once './views/home.php';
-        $this->view('front/OrderView', ['order' => $order, 'details' => $details]);
+        $this->renderFrontView('front/OrderView', ['order' => $order, 'details' => $details], [
+            'seoTitle' => 'Chi tiết đơn hàng',
+        ]);
     }
 
     // Admin: list orders

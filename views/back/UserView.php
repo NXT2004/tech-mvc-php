@@ -37,12 +37,7 @@ $roleLabels = [
 $canManageRole = ($currentAdminRole === 1);
 
 $baseUrl = APP_URL . '/User/adminList';
-function buildReturnUrl($base, array $params) {
-    $qs = http_build_query(array_filter($params, fn($v) => $v !== null && $v !== ''));
-    return $qs ? ($base . '?' . $qs) : $base;
-}
-
-$usersReturnTo = buildReturnUrl($baseUrl, [
+$usersReturnTo = AdminUrlHelper::buildReturnUrl($baseUrl, [
     'tab' => 'users',
     'u_q' => $uKeyword,
     'u_status' => $uStatus,
@@ -50,7 +45,7 @@ $usersReturnTo = buildReturnUrl($baseUrl, [
     'u_page' => $uPage,
     'u_per_page' => $uPer
 ]);
-$adminsReturnTo = buildReturnUrl($baseUrl, [
+$adminsReturnTo = AdminUrlHelper::buildReturnUrl($baseUrl, [
     'tab' => 'admins',
     'a_q' => $aKeyword,
     'a_status' => $aStatus,

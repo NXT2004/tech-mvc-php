@@ -2,15 +2,12 @@
 if (!isset($data)) {
     $data = [];
 }
-require_once __DIR__ . '/../../app/config.php';
-if (session_status() === PHP_SESSION_NONE) session_start();
 
 $categories = $data['categories'] ?? [];
-$csrfToken = $data['csrf_token'] ?? null;
-$success = isset($_SESSION['feedback_success']) ? $_SESSION['feedback_success'] : null;
-$error = isset($_SESSION['feedback_error']) ? $_SESSION['feedback_error'] : null;
-unset($_SESSION['feedback_success'], $_SESSION['feedback_error']);
-$user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
+$csrfToken = $data['csrfToken'] ?? null;
+$success = $data['success'] ?? null;
+$error = $data['error'] ?? null;
+$user = $data['currentUser'] ?? null;
 ?>
 <div class="container py-4">
     <div class="row g-4">
@@ -92,5 +89,3 @@ $user = isset($_SESSION['user']) ? $_SESSION['user'] : null;
         </div>
     </div>
 </div>
-
-<?php render_footer($data['settings'] ?? []); ?>

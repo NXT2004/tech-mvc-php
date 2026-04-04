@@ -1,7 +1,6 @@
 ﻿<?php
 require_once __DIR__ . '/../../app/config.php';
 require_once __DIR__ . '/components/pagination.php';
-require_once __DIR__ . '/../../app/Markdown.php';
 if (!function_exists('label_inventory_change')) {
     function label_inventory_change($type) {
         $map = [
@@ -129,7 +128,7 @@ $total = $filters['total'] ?? count($products);
                                     <td class="align-middle"><?= htmlspecialchars($sp["khuyenMai"]) ?></td>
                                     <td class="align-middle text-center">
                                         <?php
-                                        $previewHtml = markdown_to_html($sp["moTaSP"] ?? '');
+                                        $previewHtml = Markdown::toHtml($sp["moTaSP"] ?? '');
                                         $hasDescription = trim((string)($sp["moTaSP"] ?? '')) !== '';
                                         ?>
                                         <?php if ($hasDescription): ?>

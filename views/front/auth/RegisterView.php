@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../../app/config.php';
 $error = isset($data['error']) ? $data['error'] : '';
 ?>
 <div class="container py-4">
@@ -23,6 +22,4 @@ $error = isset($data['error']) ? $data['error'] : '';
         <button class="btn btn-primary" type="submit">Đăng ký</button>
     </form>
 </div>
-
-<?php render_footer(); ?>
 

@@ -2,11 +2,9 @@
 if (!isset($data)) {
     $data = [];
 }
-require_once __DIR__ . '/../../app/config.php';
-require_once __DIR__ . '/../../app/Markdown.php';
 
 $page = $data['page'] ?? null;
-$contentHtml = $page ? markdown_to_html($page['content'] ?? '') : '';
+$contentHtml = $page ? Markdown::toHtml($page['content'] ?? '') : '';
 ?>
 <div class="container py-4">
     <?php if ($page): ?>
@@ -24,5 +22,3 @@ $contentHtml = $page ? markdown_to_html($page['content'] ?? '') : '';
     .markdown-body ul, .markdown-body ol { padding-left: 1.2rem; margin-bottom: 0.75rem; }
     .markdown-body img { max-width: 100%; height: auto; }
 </style>
-
-<?php render_footer(); ?>

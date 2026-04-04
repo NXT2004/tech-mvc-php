@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../../app/config.php';
 $error = isset($data['error']) ? $data['error'] : '';
 $success = isset($data['success']) ? $data['success'] : '';
 ?>
@@ -19,6 +18,4 @@ $success = isset($data['success']) ? $data['success'] : '';
         <button class="btn btn-primary" type="submit">Gửi yêu cầu</button>
     </form>
 </div>
-
-<?php render_footer(); ?>
 

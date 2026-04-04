@@ -48,9 +48,7 @@ class Post extends Controller
         $perPage = isset($_GET['per_page']) ? max(1, (int)$_GET['per_page']) : 10;
         $res = $model->searchPublished($keyword, $from, $to, $sort, $page, $perPage);
         $posts = $res['data'];
-        // include the site layout (navbar)
-        require_once './views/home.php';
-        $this->view("front/post/PostListView", [
+        $this->renderFrontView("front/post/PostListView", [
             "posts" => $posts,
             "total" => $res['total'],
             "page" => $page,
@@ -61,6 +59,8 @@ class Post extends Controller
                 'from' => $from,
                 'to' => $to
             ]
+        ], [
+            'seoTitle' => 'Danh sách bộ sưu tập',
         ]);
     }
 
@@ -74,11 +74,18 @@ class Post extends Controller
         $model = new PostModel();
         $post = $model->find('post', $id);
         if ($post && !empty($post['isPublished']) && $post['isPublished']) {
-            require_once './views/home.php';
-            $this->view("front/post/PostDetailView", ["post" => $post]);
+            $this->renderFrontView("front/post/PostDetailView", ["post" => $post], [
+                'seoTitle' => $post['tieuDe'] ?? 'Chi tiết bộ sưu tập',
+            ]);
         } else {
-            require_once './views/home.php';
-            echo "<div class='container py-4'><div class='alert alert-danger'>Bài viết không tồn tại hoặc chưa được xuất bản!</div></div>";
+            $this->renderFrontView('front/MessageView', [
+                'type' => 'danger',
+                'message' => 'Bài viết không tồn tại hoặc chưa được xuất bản.',
+                'actionUrl' => APP_URL . '/Post/listPosts',
+                'actionLabel' => 'Quay lại danh sách',
+            ], [
+                'seoTitle' => 'Không tìm thấy bài viết',
+            ]);
         }
     }
 

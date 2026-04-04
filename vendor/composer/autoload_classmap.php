@@ -7,6 +7,7 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Admin' => $baseDir . '/controllers/Admin.php',
+    'AdminUrlHelper' => $baseDir . '/app/AdminUrlHelper.php',
     'App' => $baseDir . '/app/App.php',
     'Auth' => $baseDir . '/controllers/Auth.php',
     'BackAuth' => $baseDir . '/controllers/BackAuth.php',
@@ -49,6 +50,7 @@ return array(
     'Stats' => $baseDir . '/controllers/Stats.php',
     'User' => $baseDir . '/controllers/User.php',
     'UserModel' => $baseDir . '/models/UserModel.php',
+    'VnpayLogger' => $baseDir . '/app/VnpayLogger.php',
     'Wishlist' => $baseDir . '/controllers/Wishlist.php',
     'WishlistModel' => $baseDir . '/models/WishlistModel.php',
 );

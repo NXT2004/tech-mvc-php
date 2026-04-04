@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../../app/config.php';
 $error = isset($data['error']) ? $data['error'] : '';
 $success = isset($data['success']) ? $data['success'] : '';
 $token = isset($data['token']) ? $data['token'] : '';
@@ -27,5 +26,3 @@ $token = isset($data['token']) ? $data['token'] : '';
         </form>
     <?php endif; ?>
 </div>
-
-<?php render_footer(); ?>

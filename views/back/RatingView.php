@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/../../app/config.php';
 require_once __DIR__ . '/components/pagination.php';
-require_once __DIR__ . '/../../app/Markdown.php';
 
 $ratings = $data['ratings'] ?? [];
 $total = isset($data['total']) ? (int)$data['total'] : 0;
@@ -72,7 +71,7 @@ $sort = $filters['sort'] ?? 'date_desc';
                             <td class="align-middle"><?= (int)$r['rating'] ?></td>
                             <td class="align-middle text-center">
                                 <?php
-                                $commentHtml = markdown_to_html($r['comment'] ?? '');
+                                $commentHtml = Markdown::toHtml($r['comment'] ?? '');
                                 $hasComment = trim((string)($r['comment'] ?? '')) !== '';
                                 ?>
                                 <?php if ($hasComment): ?>

@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../app/Markdown.php';
 $modules = $data['modules'] ?? [];
 $viewMoreProductsUrl = $data['viewMoreProductsUrl'] ?? (APP_URL . '/?url=Search/index&hide_filters=1');
 $settings = $data['settings'] ?? [];
@@ -41,7 +40,7 @@ $renderProductCard = function($product) {
 
 $renderPostCard = function($post) {
     $title = htmlspecialchars($post['tieuDe'] ?? '');
-    $contentHtml = markdown_to_html($post['noiDung'] ?? '');
+    $contentHtml = Markdown::toHtml($post['noiDung'] ?? '');
     $content = htmlspecialchars(mb_substr(strip_tags($contentHtml), 0, 110));
     $img = !empty($post['hinhAnh']) ? APP_URL . '/public/' . $post['hinhAnh'] : null;
     ?>
@@ -240,5 +239,3 @@ $renderPostCard = function($post) {
         <?php endforeach; ?>
     <?php endif; ?>
 </div>
-
-<?php render_footer($settings); ?>

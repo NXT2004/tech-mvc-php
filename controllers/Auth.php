@@ -71,20 +71,17 @@ class Auth extends Controller
             $user = $userModel->findByEmail($email);
             if (!$user or !password_verify($password, $user['password'])) {
                 $error = 'Tài khoản hoặc mật khẩu không đúng.';
-                require_once './views/home.php';
-                $this->view('front/auth/LoginView', ['error' => $error]);
+                $this->renderFrontView('front/auth/LoginView', ['error' => $error], ['seoTitle' => 'Đăng nhập']);
                 return;
             }
             if (!empty($user['is_disabled'])) {
                 $error = 'Tài khoản của bạn đã bị khóa';
-                require_once './views/home.php';
-                $this->view('front/auth/LoginView', ['error' => $error]);
+                $this->renderFrontView('front/auth/LoginView', ['error' => $error], ['seoTitle' => 'Đăng nhập']);
                 return;
             }
             if (empty($user['is_verified']) || $user['is_verified'] == 0) {
                 $error = 'Tài khoản chưa xác thực. Vui lòng kiểm tra email.';
-                require_once './views/home.php';
-                $this->view('front/auth/LoginView', ['error' => $error]);
+                $this->renderFrontView('front/auth/LoginView', ['error' => $error], ['seoTitle' => 'Đăng nhập']);
                 return;
             }
             $_SESSION['user'] = ['id' => $user['id'], 'username' => $user['username'], 'email' => $user['email']];
@@ -105,8 +102,7 @@ class Auth extends Controller
             header('Location: ' . $redirect);
             exit;
         }
-        require_once './views/home.php';
-        $this->view('front/auth/LoginView', []);
+        $this->renderFrontView('front/auth/LoginView', [], ['seoTitle' => 'Đăng nhập']);
     }
 
     /**
@@ -138,8 +134,7 @@ class Auth extends Controller
             $userModel = new UserModel();
             if ($userModel->emailExists($email)) {
                 $error = 'Email đã được sử dụng.';
-                require_once './views/home.php';
-                $this->view('front/auth/RegisterView', ['error' => $error]);
+                $this->renderFrontView('front/auth/RegisterView', ['error' => $error], ['seoTitle' => 'Đăng ký']);
                 return;
             }
             $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
@@ -147,8 +142,7 @@ class Auth extends Controller
             $ok = $userModel->create($username, $email, $passwordHash, $otp, date('Y-m-d'), 0);
             if (!$ok) {
                 $error = 'Đăng ký thất bại, thử lại.';
-                require_once './views/home.php';
-                $this->view('front/auth/RegisterView', ['error' => $error]);
+                $this->renderFrontView('front/auth/RegisterView', ['error' => $error], ['seoTitle' => 'Đăng ký']);
                 return;
             }
             $subject = 'Xác thực tài khoản - Mã OTP';
@@ -157,8 +151,7 @@ class Auth extends Controller
             header('Location: ' . APP_URL . '/Auth/verify?email=' . urlencode($email));
             exit;
         }
-        require_once './views/home.php';
-        $this->view('front/auth/RegisterView', []);
+        $this->renderFrontView('front/auth/RegisterView', [], ['seoTitle' => 'Đăng ký']);
     }
 
     /**
@@ -175,8 +168,7 @@ class Auth extends Controller
             $user = $userModel->verify($token);
             if (!$user) {
                 $error = 'Mã xác thực không hợp lệ hoặc đã dùng.';
-                require_once './views/home.php';
-                $this->view('front/auth/VerifyView', ['error' => $error, 'email' => $email]);
+                $this->renderFrontView('front/auth/VerifyView', ['error' => $error, 'email' => $email], ['seoTitle' => 'Xác thực tài khoản']);
                 return;
             }
             $userModel->setVerified($token);
@@ -196,8 +188,7 @@ class Auth extends Controller
             header('Location: ' . APP_URL . '/Home/show');
             exit;
         }
-        require_once './views/home.php';
-        $this->view('front/auth/VerifyView', ['email' => $email]);
+        $this->renderFrontView('front/auth/VerifyView', ['email' => $email], ['seoTitle' => 'Xác thực tài khoản']);
     }
 
     /**
@@ -213,8 +204,7 @@ class Auth extends Controller
             $user = $userModel->findByEmail($email);
             if (!$user) {
                 $error = 'Không tìm thấy tài khoản với email này.';
-                require_once './views/home.php';
-                $this->view('front/auth/RecoverView', ['error' => $error]);
+                $this->renderFrontView('front/auth/RecoverView', ['error' => $error], ['seoTitle' => 'Khôi phục mật khẩu']);
                 return;
             }
             $token = bin2hex(random_bytes(16));
@@ -223,12 +213,10 @@ class Auth extends Controller
             $subject = 'Yêu cầu đặt lại mật khẩu';
             $body = "<p>Để đặt lại mật khẩu, hãy truy cập liên kết sau:</p><p><a href=\"{$link}\">{$link}</a></p>";
             $this->sendMail($email, $subject, $body);
-            require_once './views/home.php';
-            $this->view('front/auth/RecoverView', ['success' => 'Chúng tôi đã gửi email hướng dẫn đặt lại mật khẩu.']);
+            $this->renderFrontView('front/auth/RecoverView', ['success' => 'Chúng tôi đã gửi email hướng dẫn đặt lại mật khẩu.'], ['seoTitle' => 'Khôi phục mật khẩu']);
             return;
         }
-        require_once './views/home.php';
-        $this->view('front/auth/RecoverView', []);
+        $this->renderFrontView('front/auth/RecoverView', [], ['seoTitle' => 'Khôi phục mật khẩu']);
     }
 
     /**
@@ -246,26 +234,22 @@ class Auth extends Controller
         $userModel = new UserModel();
         $user = $userModel->findByToken($token);
         if (!$user) {
-            require_once './views/home.php';
-            $this->view('front/auth/ResetView', ['error' => 'Liên kết không hợp lệ hoặc đã hết hạn.']);
+            $this->renderFrontView('front/auth/ResetView', ['error' => 'Liên kết không hợp lệ hoặc đã hết hạn.'], ['seoTitle' => 'Đặt lại mật khẩu']);
             return;
         }
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $password = isset($_POST['password']) ? $_POST['password'] : '';
             $confirm = isset($_POST['confirm']) ? $_POST['confirm'] : '';
             if (empty($password) || $password !== $confirm) {
-                require_once './views/home.php';
-                $this->view('front/auth/ResetView', ['error' => 'Mật khẩu không hợp lệ hoặc không trùng khớp.', 'token' => $token]);
+                $this->renderFrontView('front/auth/ResetView', ['error' => 'Mật khẩu không hợp lệ hoặc không trùng khớp.', 'token' => $token], ['seoTitle' => 'Đặt lại mật khẩu']);
                 return;
             }
             $hash = password_hash($password, PASSWORD_DEFAULT);
             $userModel->updatePassword($user['email'], $hash);
             $userModel->clearVerificationTokenByEmail($user['email']);
-            require_once './views/home.php';
-            $this->view('front/auth/ResetView', ['success' => 'Mật khẩu đã được cập nhật. Vui lòng đăng nhập.']);
+            $this->renderFrontView('front/auth/ResetView', ['success' => 'Mật khẩu đã được cập nhật. Vui lòng đăng nhập.'], ['seoTitle' => 'Đặt lại mật khẩu']);
             return;
         }
-        require_once './views/home.php';
-        $this->view('front/auth/ResetView', ['token' => $token]);
+        $this->renderFrontView('front/auth/ResetView', ['token' => $token], ['seoTitle' => 'Đặt lại mật khẩu']);
     }
 }

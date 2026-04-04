@@ -33,15 +33,3 @@ class Markdown
         return self::$parser;
     }
 }
-
-if (!function_exists('markdown_to_html')) {
-    /**
-     * Transitional helper wrapper while views still call the legacy function.
-     * @param mixed $text
-     * @return string
-     */
-    function markdown_to_html($text)
-    {
-        return Markdown::toHtml($text);
-    }
-}

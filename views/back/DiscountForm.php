@@ -2,26 +2,12 @@
 $mode = isset($data['mode']) ? $data['mode'] : 'create';
 $discount = isset($data['discount']) ? $data['discount'] : null;
 $action = $mode === 'create' ? APP_URL . '/Discount/create' : APP_URL . '/Discount/edit/' . urlencode($discount['id']);
-
-// load lists for selects
-require_once __DIR__ . '/../../app/config.php';
-$productModel = $this->model('ProductModel');
-$products = method_exists($productModel,'getAllProducts') ? $productModel->getAllProducts() : [];
-$ptModel = $this->model('ProductTypeModel');
-$types = method_exists($ptModel,'getAllTypes') ? $ptModel->getAllTypes() : [];
-$nccModel = $this->model('NhaCungCapModel');
-$suppliers = method_exists($nccModel,'getAll') ? $nccModel->getAll() : [];
-
-// get currently linked items if editing
-$linkedProducts = [];
-$linkedCategories = [];
-$linkedSuppliers = [];
-if ($mode === 'edit' && $discount) {
-    $dm = $this->model('DiscountModel');
-    $linkedProducts = $dm->getLinkedProducts($discount['id']);
-    $linkedCategories = $dm->getLinkedCategories($discount['id']);
-    $linkedSuppliers = $dm->getLinkedSuppliers($discount['id']);
-}
+$products = $data['products'] ?? [];
+$types = $data['types'] ?? [];
+$suppliers = $data['suppliers'] ?? [];
+$linkedProducts = $data['linkedProducts'] ?? [];
+$linkedCategories = $data['linkedCategories'] ?? [];
+$linkedSuppliers = $data['linkedSuppliers'] ?? [];
 ?>
 <div class="card">
     <div class="card-body">

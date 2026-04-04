@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../app/config.php';
 $items = isset($data['items']) ? $data['items'] : [];
 $total = isset($data['total']) ? $data['total'] : 0;
 $error = isset($data['error']) ? $data['error'] : '';
@@ -149,5 +148,3 @@ $discountInfo = isset($data['discountInfo']) ? $data['discountInfo'] : null;
     });
 })();
 </script>
-
-<?php render_footer(); ?>

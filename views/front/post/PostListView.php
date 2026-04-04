@@ -2,8 +2,6 @@
 if (!isset($data)) {
     $data = [];
 }
-require_once __DIR__ . '/../../../app/config.php';
-require_once __DIR__ . '/../../../app/Markdown.php';
 //Trang danh sach bai viet
 $posts = $data['posts'] ?? [];
 $total = isset($data['total']) ? (int)$data['total'] : count($posts);
@@ -69,7 +67,7 @@ $buildUrl = function ($pageNum) use ($keyword, $sort, $from, $to, $perPage) {
             <?php foreach ($posts as $post): ?>
                 <?php
                 $publishedAt = !empty($post['ngayDang']) ? date('d/m/Y H:i', strtotime($post['ngayDang'])) : '';
-                $previewHtml = markdown_to_html($post['noiDung'] ?? '');
+                $previewHtml = Markdown::toHtml($post['noiDung'] ?? '');
                 $excerpt = htmlspecialchars(mb_substr(strip_tags($previewHtml), 0, 100));
                 ?>
                 <div class="col-12 col-md-6 col-lg-4">
@@ -116,5 +114,3 @@ $buildUrl = function ($pageNum) use ($keyword, $sort, $from, $to, $perPage) {
         <?php endif; ?>
     <?php endif; ?>
 </div>
-
-<?php render_footer(); ?>

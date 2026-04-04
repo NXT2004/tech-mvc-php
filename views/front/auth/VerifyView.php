@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../../app/config.php';
 $error = isset($data['error']) ? $data['error'] : '';
 $email = isset($data['email']) ? $data['email'] : '';
 ?>
@@ -17,6 +16,4 @@ $email = isset($data['email']) ? $data['email'] : '';
         <button class="btn btn-primary" type="submit">Xác thực</button>
     </form>
 </div>
-
-<?php render_footer(); ?>
 

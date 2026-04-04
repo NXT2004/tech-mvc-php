@@ -61,8 +61,7 @@ class Wishlist extends Controller
         $alert = isset($_SESSION['wishlist_alert']) ? $_SESSION['wishlist_alert'] : null;
         unset($_SESSION['wishlist_alert']);
 
-        require_once './views/home.php';
-        $this->view('front/WishlistView', [
+        $this->renderFrontView('front/WishlistView', [
             'items' => $items,
             'types' => $types,
             'suppliers' => $suppliers,
@@ -74,6 +73,8 @@ class Wishlist extends Controller
                 'sort' => $sort
             ],
             'alert' => $alert
+        ], [
+            'seoTitle' => 'Danh sách yêu thích',
         ]);
     }
 

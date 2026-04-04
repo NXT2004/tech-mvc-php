@@ -63,7 +63,10 @@ class Discount extends Controller
         }
 
         // show create form
-        $this->view('admin', ['page' => 'DiscountForm', 'mode' => 'create', 'discount' => null]);
+        $this->view('admin', array_merge(
+            ['page' => 'DiscountForm'],
+            $this->buildDiscountFormViewData('create', null)
+        ));
     }
 
     public function edit($id = null)
@@ -99,7 +102,10 @@ class Discount extends Controller
         }
 
         $row = $model->findByCode($id);
-        $this->view('admin', ['page' => 'DiscountForm', 'mode' => 'edit', 'discount' => $row]);
+        $this->view('admin', array_merge(
+            ['page' => 'DiscountForm'],
+            $this->buildDiscountFormViewData('edit', $row)
+        ));
     }
 
     public function delete($id)
@@ -156,5 +162,40 @@ class Discount extends Controller
             echo json_encode(['ok' => false, 'message' => $res['message']]);
             exit;
         }
+    }
+
+    /**
+     * Build the data needed by the discount form without loading models in the view.
+     * @param string $mode
+     * @param array|null $discount
+     * @return array
+     */
+    private function buildDiscountFormViewData($mode, $discount)
+    {
+        $productModel = new ProductModel();
+        $typeModel = new ProductTypeModel();
+        $supplierModel = new NhaCungCapModel();
+
+        $linkedProducts = [];
+        $linkedCategories = [];
+        $linkedSuppliers = [];
+
+        if ($mode === 'edit' && $discount) {
+            $discountModel = new DiscountModel();
+            $linkedProducts = $discountModel->getLinkedProducts($discount['id']);
+            $linkedCategories = $discountModel->getLinkedCategories($discount['id']);
+            $linkedSuppliers = $discountModel->getLinkedSuppliers($discount['id']);
+        }
+
+        return [
+            'mode' => $mode,
+            'discount' => $discount,
+            'products' => method_exists($productModel, 'getAllProducts') ? $productModel->getAllProducts() : [],
+            'types' => method_exists($typeModel, 'getAllTypes') ? $typeModel->getAllTypes() : [],
+            'suppliers' => method_exists($supplierModel, 'getAll') ? $supplierModel->getAll() : [],
+            'linkedProducts' => $linkedProducts,
+            'linkedCategories' => $linkedCategories,
+            'linkedSuppliers' => $linkedSuppliers,
+        ];
     }
 }

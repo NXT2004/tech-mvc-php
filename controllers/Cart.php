@@ -73,12 +73,13 @@ class Cart extends Controller
             ];
         }
 
-        require_once './views/home.php';
         $finalAlert = $alert;
         if (!$finalAlert && !empty($warnings)) {
             $finalAlert = implode(' ', $warnings);
         }
-        $this->view('front/CartView', ['items' => $items, 'total' => $total, 'alert' => $finalAlert]);
+        $this->renderFrontView('front/CartView', ['items' => $items, 'total' => $total, 'alert' => $finalAlert], [
+            'seoTitle' => 'Giỏ hàng',
+        ]);
     }
 
     /**

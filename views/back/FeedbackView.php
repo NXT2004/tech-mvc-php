@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/../../app/config.php';
 require_once __DIR__ . '/components/pagination.php';
-require_once __DIR__ . '/../../app/Markdown.php';
 
 $activeTab = $data['active_tab'] ?? 'feedback';
 $feedbackTab = $data['feedback_tab'] ?? 'list';
@@ -21,10 +20,7 @@ $ratingTotal = isset($data['rating_total']) ? (int)$data['rating_total'] : 0;
 $ratingPage = isset($data['rating_page']) ? (int)$data['rating_page'] : 1;
 $ratingPerPage = isset($data['rating_per_page']) ? (int)$data['rating_per_page'] : 15;
 $ratingFilters = $data['rating_filters'] ?? [];
-
-if (session_status() === PHP_SESSION_NONE) session_start();
-$adminMsg = $_SESSION['feedback_admin_msg'] ?? null;
-unset($_SESSION['feedback_admin_msg']);
+$adminMsg = $data['admin_msg'] ?? null;
 
 $statusOptions = [
     'pending' => 'Chờ duyệt',
@@ -122,7 +118,7 @@ $statusOptions = [
                                     <td class="align-middle"><?= (int)$r['rating'] ?></td>
                                     <td class="align-middle text-center">
                                         <?php
-                                        $commentHtml = markdown_to_html($r['comment'] ?? '');
+                                        $commentHtml = Markdown::toHtml($r['comment'] ?? '');
                                         $hasComment = trim((string)($r['comment'] ?? '')) !== '';
                                         ?>
                                         <?php if ($hasComment): ?>

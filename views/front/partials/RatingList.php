@@ -1,13 +1,9 @@
 <?php
-require_once __DIR__ . '/../../../app/Markdown.php';
-// expects $ratings (array), $total (int), $page, $per_page
-if (!isset($ratings) || !is_array($ratings))
-{
-    $ratings = [];
-}
-$total = isset($total) ? (int)$total : 0;
-$page = isset($page) ? (int)$page : 1;
-$per_page = isset($per_page) ? (int)$per_page : 10;
+$ratings = $data['ratings'] ?? [];
+$total = isset($data['ratingTotal']) ? (int)$data['ratingTotal'] : 0;
+$page = isset($data['ratingPage']) ? (int)$data['ratingPage'] : 1;
+$perPage = isset($data['ratingPerPage']) ? (int)$data['ratingPerPage'] : 10;
+$pageUrl = $data['ratingPageUrl'] ?? null;
 ?>
 <div class="container mt-3">
     <h5>Đánh giá (<?= (int)$total ?>)</h5>
@@ -19,7 +15,7 @@ $per_page = isset($per_page) ? (int)$per_page : 10;
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
                         <div>
-                            <?php for ($s=1;$s<=5;$s++): ?>
+                            <?php for ($s = 1; $s <= 5; $s++): ?>
                                 <?php if ($s <= (int)$r['rating']): ?>
                                     <span style="color:#f5c542;">★</span>
                                 <?php else: ?>
@@ -28,15 +24,15 @@ $per_page = isset($per_page) ? (int)$per_page : 10;
                             <?php endfor; ?>
                             <strong class="ms-2"><?= htmlspecialchars($r['title'] ?? '') ?></strong>
                         </div>
-                        <div class="text-muted small"><?= htmlspecialchars($r['created_at']) ?></div>
+                        <div class="text-muted small"><?= htmlspecialchars($r['created_at'] ?? '') ?></div>
                     </div>
                     <div class="mt-2 mb-1 markdown-body">
-                        <?= markdown_to_html($r['comment'] ?? '') ?>
+                        <?= Markdown::toHtml($r['comment'] ?? '') ?>
                     </div>
                     <?php if (!empty($r['images'])): ?>
                         <div class="mt-2">
                             <?php foreach ($r['images'] as $img): ?>
-                                <a href="<?= APP_URL ?>/<?= htmlspecialchars($img['file_path']) ?>" target="_blank">
+                                <a href="<?= APP_URL ?>/<?= htmlspecialchars($img['file_path']) ?>" target="_blank" rel="noreferrer">
                                     <img src="<?= APP_URL ?>/<?= htmlspecialchars($img['file_path']) ?>" alt="rating image" style="max-height:80px;" class="me-2 rounded" />
                                 </a>
                             <?php endforeach; ?>
@@ -46,19 +42,14 @@ $per_page = isset($per_page) ? (int)$per_page : 10;
             </div>
         <?php endforeach; ?>
 
-        <?php // simple pagination ?>
-        <?php $pages = max(1, ceil($total / $per_page)); ?>
-        <?php if ($pages > 1): ?>
+        <?php $pages = max(1, (int)ceil($total / max(1, $perPage))); ?>
+        <?php if ($pages > 1 && $pageUrl): ?>
             <nav>
                 <ul class="pagination">
-                    <?php
-                    // determine product id for pagination links
-                    $pid_for_link = isset($product_id) ? $product_id : (isset($ratings[0]['product_id']) ? $ratings[0]['product_id'] : '');
-                    if ($pid_for_link === '' && isset($_GET['product_id'])) $pid_for_link = $_GET['product_id'];
-                    ?>
                     <?php for ($p = 1; $p <= $pages; $p++): ?>
-                        <li class="page-item <?= $p==$page? 'active':'' ?>">
-                            <a class="page-link" href="?url=Rating/listByProduct&product_id=<?= urlencode($pid_for_link) ?>&page=<?= $p ?>"><?= $p ?></a>
+                        <li class="page-item <?= $p == $page ? 'active' : '' ?>">
+                            <?php $separator = strpos($pageUrl, '?') === false ? '?' : '&'; ?>
+                            <a class="page-link" href="<?= htmlspecialchars($pageUrl . $separator . 'page=' . $p) ?>"><?= $p ?></a>
                         </li>
                     <?php endfor; ?>
                 </ul>

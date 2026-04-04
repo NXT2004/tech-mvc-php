@@ -22,6 +22,7 @@ class ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba
 
     public static $classMap = array (
         'Admin' => __DIR__ . '/../..' . '/controllers/Admin.php',
+        'AdminUrlHelper' => __DIR__ . '/../..' . '/app/AdminUrlHelper.php',
         'App' => __DIR__ . '/../..' . '/app/App.php',
         'Auth' => __DIR__ . '/../..' . '/controllers/Auth.php',
         'BackAuth' => __DIR__ . '/../..' . '/controllers/BackAuth.php',
@@ -64,6 +65,7 @@ class ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba
         'Stats' => __DIR__ . '/../..' . '/controllers/Stats.php',
         'User' => __DIR__ . '/../..' . '/controllers/User.php',
         'UserModel' => __DIR__ . '/../..' . '/models/UserModel.php',
+        'VnpayLogger' => __DIR__ . '/../..' . '/app/VnpayLogger.php',
         'Wishlist' => __DIR__ . '/../..' . '/controllers/Wishlist.php',
         'WishlistModel' => __DIR__ . '/../..' . '/models/WishlistModel.php',
     );

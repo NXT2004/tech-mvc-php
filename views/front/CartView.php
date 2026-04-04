@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../app/config.php';
 $items = isset($data['items']) ? $data['items'] : [];
 $total = isset($data['total']) ? $data['total'] : 0;
 $alert = isset($data['alert']) ? $data['alert'] : null;
@@ -70,5 +69,3 @@ $alert = isset($data['alert']) ? $data['alert'] : null;
         <a href="<?= APP_URL ?>/Order/checkout" class="btn btn-primary">Thanh toán</a>
     <?php endif; ?>
 </div>
-
-<?php render_footer(); ?>

@@ -55,11 +55,12 @@ class Home extends Controller
             $modulesForView[] = $normalized;
         }
 
-        require_once './views/home.php';
-        $this->view("front/HomeView", [
+        $this->renderFrontView("front/HomeView", [
             "modules" => $modulesForView,
             "viewMoreProductsUrl" => APP_URL . '/?url=Search/index&hide_filters=1',
             "settings" => $settings
+        ], [
+            'showHero' => $showHero,
         ]);
     }
 
@@ -78,10 +79,41 @@ class Home extends Controller
             $provider = $nccModel->getById($product['idNCC']);
         }
         if ($product) {
-            require_once './views/home.php';
-            $this->view("front/ProductDetailView", ["product" => $product, 'provider' => $provider]);
+            $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
+            $perPage = 10;
+            $ratingModel = new RatingModel();
+            $ratingsRes = $ratingModel->listByProduct($product['id'], $page, $perPage, true);
+
+            $this->ensureSession();
+            $ratingError = $_SESSION['rating_error'] ?? null;
+            $ratingSuccess = $_SESSION['rating_success'] ?? null;
+            unset($_SESSION['rating_error'], $_SESSION['rating_success']);
+
+            $this->renderFrontView("front/ProductDetailView", [
+                'product' => $product,
+                'provider' => $provider,
+                'descriptionHtml' => Markdown::toHtml($product['moTaSP'] ?? ''),
+                'ratings' => $ratingsRes['data'],
+                'ratingTotal' => $ratingsRes['total'],
+                'ratingPage' => $page,
+                'ratingPerPage' => $perPage,
+                'ratingPageUrl' => APP_URL . '/Home/detail/' . rawurlencode($product['id']),
+                'csrfToken' => $this->generateCsrfToken(),
+                'ratingError' => $ratingError,
+                'ratingSuccess' => $ratingSuccess,
+            ], [
+                'seoTitle' => $product['tenSP'] ?? 'Chi tiết sản phẩm',
+                'seoDesc' => trim(strip_tags($product['moTaSP'] ?? '')) ?: 'Chi tiết sản phẩm.',
+            ]);
         } else {
-            echo "<div class='container py-4'><div class='alert alert-danger'>Không tìm thấy sản phẩm!</div></div>";
+            $this->renderFrontView('front/MessageView', [
+                'type' => 'danger',
+                'message' => 'Không tìm thấy sản phẩm.',
+                'actionUrl' => APP_URL . '/Home/show',
+                'actionLabel' => 'Quay lại trang chủ',
+            ], [
+                'seoTitle' => 'Không tìm thấy sản phẩm',
+            ]);
         }
     }
 

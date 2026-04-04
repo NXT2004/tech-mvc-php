@@ -25,11 +25,15 @@ class Rating extends Controller
             return;
         }
 
-        // include partial view
-        $ratings = $res['data'];
-        $total = $res['total'];
-        require_once './views/home.php';
-        $this->view('front/partials/RatingList', ['ratings' => $ratings, 'total' => $total, 'page' => $page, 'per_page' => $perPage]);
+        $this->renderFrontView('front/partials/RatingList', [
+            'ratings' => $res['data'],
+            'ratingTotal' => $res['total'],
+            'ratingPage' => $page,
+            'ratingPerPage' => $perPage,
+            'ratingPageUrl' => APP_URL . '/Rating/listByProduct/' . rawurlencode($productId),
+        ], [
+            'seoTitle' => 'Đánh giá sản phẩm',
+        ]);
     }
 
     // submit a rating (POST)

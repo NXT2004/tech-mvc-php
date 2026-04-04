@@ -1,23 +1,24 @@
-﻿<?php
-// expects $product_id to be set
-if (session_status() === PHP_SESSION_NONE) session_start();
-if (!isset($product_id)) $product_id = isset($data['product']['id']) ? $data['product']['id'] : null;
+<?php
+$productId = $data['product']['id'] ?? null;
+$csrfToken = $data['csrfToken'] ?? null;
+$ratingError = $data['ratingError'] ?? null;
+$ratingSuccess = $data['ratingSuccess'] ?? null;
 ?>
 <link rel="stylesheet" href="<?= APP_URL ?>/app/libraries/simplemde-markdown-editor/simplemde.min.css">
 <script src="<?= APP_URL ?>/app/libraries/simplemde-markdown-editor/simplemde.min.js"></script>
 <div id="product-ratings" class="container mt-4">
     <h4>Đánh giá sản phẩm</h4>
-    <?php if (isset($_SESSION['rating_error'])): ?>
-        <div class="alert alert-danger"><?= htmlspecialchars($_SESSION['rating_error']); unset($_SESSION['rating_error']); ?></div>
+    <?php if ($ratingError): ?>
+        <div class="alert alert-danger"><?= htmlspecialchars($ratingError) ?></div>
     <?php endif; ?>
-    <?php if (isset($_SESSION['rating_success'])): ?>
-        <div class="alert alert-success"><?= htmlspecialchars($_SESSION['rating_success']); unset($_SESSION['rating_success']); ?></div>
+    <?php if ($ratingSuccess): ?>
+        <div class="alert alert-success"><?= htmlspecialchars($ratingSuccess) ?></div>
     <?php endif; ?>
 
     <form action="<?= APP_URL ?>/Rating/submit" method="post" enctype="multipart/form-data" id="ratingForm">
-        <input type="hidden" name="product_id" value="<?= htmlspecialchars($product_id) ?>">
-        <?php if (isset($csrf_token)): ?>
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf_token) ?>">
+        <input type="hidden" name="product_id" value="<?= htmlspecialchars($productId) ?>">
+        <?php if ($csrfToken): ?>
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken) ?>">
         <?php endif; ?>
         <div class="mb-2">
             <label class="form-label">Số sao</label>
@@ -54,6 +55,7 @@ if (!isset($product_id)) $product_id = isset($data['product']['id']) ? $data['pr
     const ratingError = document.getElementById('ratingError');
     const imagesInput = document.getElementById('ratingImages');
     const imagesError = document.getElementById('imagesError');
+
     function initSimpleMDEEditors() {
         if (typeof SimpleMDE === 'undefined') return;
         document.querySelectorAll('.js-simplemde').forEach((el) => {
@@ -74,14 +76,15 @@ if (!isset($product_id)) $product_id = isset($data['product']['id']) ? $data['pr
             });
         });
     }
+
     initSimpleMDEEditors();
 
-    starBtns.forEach(btn => {
+    starBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-            const val = parseInt(btn.getAttribute('data-value'));
+            const val = parseInt(btn.getAttribute('data-value'), 10);
             ratingValue.value = val;
-            starBtns.forEach(b => {
-                const v = parseInt(b.getAttribute('data-value'));
+            starBtns.forEach((b) => {
+                const v = parseInt(b.getAttribute('data-value'), 10);
                 b.textContent = v <= val ? '★' : '☆';
             });
             ratingError.classList.add('d-none');
@@ -90,7 +93,7 @@ if (!isset($product_id)) $product_id = isset($data['product']['id']) ? $data['pr
 
     document.getElementById('ratingForm').addEventListener('submit', function(e){
         let valid = true;
-        if (parseInt(ratingValue.value) < 1) {
+        if (parseInt(ratingValue.value, 10) < 1) {
             ratingError.classList.remove('d-none');
             valid = false;
         }
@@ -100,8 +103,11 @@ if (!isset($product_id)) $product_id = isset($data['product']['id']) ? $data['pr
             valid = false;
         } else {
             let tooLarge = false;
-            for (let i=0;i<imagesInput.files.length;i++) {
-                if (imagesInput.files[i].size > 2 * 1024 * 1024) { tooLarge = true; break; }
+            for (let i = 0; i < imagesInput.files.length; i++) {
+                if (imagesInput.files[i].size > 2 * 1024 * 1024) {
+                    tooLarge = true;
+                    break;
+                }
             }
             if (tooLarge) {
                 imagesError.textContent = 'Mỗi ảnh phải ≤ 2MB.';

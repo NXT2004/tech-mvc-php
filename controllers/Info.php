@@ -17,8 +17,7 @@ class Info extends Controller
         }
         $page = $selected ? $model->readPage($selected) : null;
 
-        require_once './views/home.php';
-        $this->view("front/InfoView", [
+        $this->renderFrontView("front/InfoView", [
             "page" => $page,
             "files" => $files,
             "selectedFile" => $selected

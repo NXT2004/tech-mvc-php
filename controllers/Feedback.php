@@ -12,11 +12,18 @@ class Feedback extends Controller
         $model = new FeedbackModel();
         $categories = $model->getActiveCategories();
         $token = $this->generateCsrfToken();
+        $success = $_SESSION['feedback_success'] ?? null;
+        $error = $_SESSION['feedback_error'] ?? null;
+        unset($_SESSION['feedback_success'], $_SESSION['feedback_error']);
 
-        require_once './views/home.php';
-        $this->view('front/FeedbackView', [
+        $this->renderFrontView('front/FeedbackView', [
             'categories' => $categories,
-            'csrf_token' => $token,
+            'csrfToken' => $token,
+            'success' => $success,
+            'error' => $error,
+            'currentUser' => $_SESSION['user'] ?? null,
+        ], [
+            'seoTitle' => 'Liên hệ',
         ]);
     }
 
@@ -116,9 +123,12 @@ class Feedback extends Controller
         $rPage = isset($_GET['r_page']) ? max(1, (int)$_GET['r_page']) : 1;
         $rPerPage = isset($_GET['r_per_page']) ? max(1, (int)$_GET['r_per_page']) : 15;
         $ratingsRes = $ratingModel->listAll($rPage, $rPerPage, $rKeyword, $rProduct, $rVisibleParam, $rSort);
+        $adminMsg = $_SESSION['feedback_admin_msg'] ?? null;
+        unset($_SESSION['feedback_admin_msg']);
 
         $this->view('admin', [
             'page' => 'FeedbackView',
+            'admin_msg' => $adminMsg,
             'active_tab' => $activeTab,
             'feedback_tab' => $feedbackTab,
             'feedback' => $feedbackList['data'],

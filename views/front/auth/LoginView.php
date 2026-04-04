@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../../app/config.php';
 $error = isset($data['error']) ? $data['error'] : '';
 ?>
 <div class="container py-4">
@@ -20,6 +19,4 @@ $error = isset($data['error']) ? $data['error'] : '';
         <a href="<?= APP_URL ?>/Auth/recover" class="ms-3">Quên mật khẩu</a>
     </form>
 </div>
-
-<?php render_footer(); ?>
 

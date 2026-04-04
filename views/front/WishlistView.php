@@ -119,5 +119,3 @@ $alert = $data['alert'] ?? null;
         </div>
     <?php endif; ?>
 </div>
-
-<?php render_footer(); ?>

@@ -99,7 +99,8 @@ class Search extends Controller
             return;
         }
 
-        require_once './views/home.php';
-        $this->view('front/SearchResults', $responseData);
+        $this->renderFrontView('front/SearchResults', $responseData, [
+            'seoTitle' => $q !== '' ? ('Tìm kiếm: ' . $q) : 'Tìm kiếm sản phẩm',
+        ]);
     }
 }

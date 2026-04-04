@@ -28,25 +28,8 @@ $vnp_Url = isset($vnp_Url) ? $vnp_Url : '';
 $vnp_Returnurl = isset($vnp_Returnurl) ? $vnp_Returnurl : '';
 $vnp_SecureHash = isset($_GET['vnp_SecureHash']) ? $_GET['vnp_SecureHash'] : '';
 
-// --- simple server-side logging helper ---
-$vnpay_log_dir = __DIR__ . '/../logs';
-if (!is_dir($vnpay_log_dir)) {
-    @mkdir($vnpay_log_dir, 0777, true);
-}
-$vnpay_log_file = $vnpay_log_dir . '/vnpay_return.log';
-function vnpay_log($level, $message, $data = []) {
-    global $vnpay_log_file;
-    $entry = [
-        'ts' => date('Y-m-d H:i:s'),
-        'level' => $level,
-        'message' => $message,
-        'data' => $data
-    ];
-    @file_put_contents($vnpay_log_file, json_encode($entry, JSON_UNESCAPED_UNICODE) . PHP_EOL, FILE_APPEND | LOCK_EX);
-}
-
 // Log incoming return request
-vnpay_log('INFO', 'RETURN_RECEIVED', ['GET' => $_GET, 'REMOTE_ADDR' => $_SERVER['REMOTE_ADDR']]);
+VnpayLogger::log('vnpay_return', 'INFO', 'RETURN_RECEIVED', ['GET' => $_GET, 'REMOTE_ADDR' => $_SERVER['REMOTE_ADDR']]);
 
 $inputData = array();
 foreach ($_GET as $key => $value) {
@@ -80,7 +63,7 @@ if ($secureHash == $vnp_SecureHash) {
         $txnRef = is_string($txnRef) ? urldecode($txnRef) : $txnRef;
 
         if ($txnRef && isset($_SESSION['pending_order']) && isset($_SESSION['pending_order']['orderCode']) && $_SESSION['pending_order']['orderCode'] === $txnRef) {
-            vnpay_log('INFO', 'PENDING_ORDER_MATCH_SESSION', ['txnRef' => $txnRef]);
+            VnpayLogger::log('vnpay_return', 'INFO', 'PENDING_ORDER_MATCH_SESSION', ['txnRef' => $txnRef]);
             $pending = $_SESSION['pending_order'];
             $orderModel = new OrderModel();
             $orderDetailModel = new OrderDetailModel();
@@ -95,7 +78,7 @@ if ($secureHash == $vnp_SecureHash) {
                 'paid'
             );
             if ($orderId) {
-                vnpay_log('INFO', 'ORDER_CREATED_FROM_SESSION', ['orderId' => $orderId, 'orderCode' => $pending['orderCode']]);
+                VnpayLogger::log('vnpay_return', 'INFO', 'ORDER_CREATED_FROM_SESSION', ['orderId' => $orderId, 'orderCode' => $pending['orderCode']]);
                 foreach ($pending['items'] as $it) {
                     $p = $it['product'];
                     $orderDetailModel->addOrderDetail(
@@ -141,18 +124,18 @@ if ($secureHash == $vnp_SecureHash) {
                 exit;
             } else {
                 $message = 'Tạo đơn hàng sau khi thanh toán không thành công.';
-                vnpay_log('ERROR', 'ORDER_CREATE_FAILED_SESSION', ['orderCode' => $pending['orderCode']]);
+                VnpayLogger::log('vnpay_return', 'ERROR', 'ORDER_CREATE_FAILED_SESSION', ['orderCode' => $pending['orderCode']]);
             }
         } else {
             // Session missing or mismatch - try to find existing pending order in DB by maOrder
             $orderModel = new OrderModel();
             if ($txnRef) {
-                vnpay_log('INFO', 'LOOKUP_BY_TXNREF', ['txnRef' => $txnRef]);
+                VnpayLogger::log('vnpay_return', 'INFO', 'LOOKUP_BY_TXNREF', ['txnRef' => $txnRef]);
                 $existing = $orderModel->findByOrderCode($txnRef);
                 if ($existing) {
                     // Mark as paid
                     $updateOk = $orderModel->updateTransactionInfo($existing['id'], 'paid');
-                    vnpay_log('INFO', 'MARK_ORDER_PAID_DB', ['orderId' => $existing['id'], 'updated' => $updateOk]);
+                    VnpayLogger::log('vnpay_return', 'INFO', 'MARK_ORDER_PAID_DB', ['orderId' => $existing['id'], 'updated' => $updateOk]);
                     if ($updateOk) {
                         if (!empty($existing['idUser'])) {
                             $cartModel = new CartModel();
@@ -173,19 +156,19 @@ if ($secureHash == $vnp_SecureHash) {
                 }
             }
             $message = 'Không tìm thấy đơn hàng cho giao dịch này.';
-            vnpay_log('WARNING', 'PENDING_ORDER_NOT_FOUND_OR_MISMATCH', ['txnRef' => $txnRef, 'session_pending' => isset($_SESSION['pending_order']) ? $_SESSION['pending_order'] : null]);
+            VnpayLogger::log('vnpay_return', 'WARNING', 'PENDING_ORDER_NOT_FOUND_OR_MISMATCH', ['txnRef' => $txnRef, 'session_pending' => isset($_SESSION['pending_order']) ? $_SESSION['pending_order'] : null]);
         }
     } else {
         $message = 'Giao dịch không thành công';
-        vnpay_log('ERROR', 'VNPAY_RESPONSE_NOT_OK', ['vnp_ResponseCode' => isset($_GET['vnp_ResponseCode']) ? $_GET['vnp_ResponseCode'] : null]);
+        VnpayLogger::log('vnpay_return', 'ERROR', 'VNPAY_RESPONSE_NOT_OK', ['vnp_ResponseCode' => isset($_GET['vnp_ResponseCode']) ? $_GET['vnp_ResponseCode'] : null]);
     }
 } else {
     $message = 'Chữ ký không hợp lệ';
-    vnpay_log('ERROR', 'VNPAY_SECUREHASH_MISMATCH', ['computed' => $secureHash, 'received' => $vnp_SecureHash]);
+    VnpayLogger::log('vnpay_return', 'ERROR', 'VNPAY_SECUREHASH_MISMATCH', ['computed' => $secureHash, 'received' => $vnp_SecureHash]);
 }
 
 // Log final message/state
-vnpay_log('INFO', 'RETURN_PROCESS_COMPLETE', ['message' => $message]);
+VnpayLogger::log('vnpay_return', 'INFO', 'RETURN_PROCESS_COMPLETE', ['message' => $message]);
 ?>
 <!--Begin display -->
 <div class="container">
