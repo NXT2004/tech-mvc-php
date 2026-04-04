@@ -1,6 +1,12 @@
 <?php
+if (defined('APP_CONFIG_LOADED')) {
+    return;
+}
+
+define('APP_CONFIG_LOADED', true);
+
 // Determine APP_URL dynamically so assets work on both localhost and deployed domains
-if (php_sapi_name() === 'cli' || (isset($_SERVER['HTTP_HOST']) && php_sapi_name() !== 'cli')) {
+if (PHP_SAPI === 'cli' || (isset($_SERVER['HTTP_HOST']) && PHP_SAPI !== 'cli')) {
     // Determine protocol
     $isHttps = false;
     if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
@@ -66,6 +72,7 @@ if (php_sapi_name() === 'cli' || (isset($_SERVER['HTTP_HOST']) && php_sapi_name(
 } else {
     // Fallback for non-web contexts
     define('APP_URL', 'http://localhost/wood-mvc-php');
+    define('APP_BASE', '//localhost/wood-mvc-php');
 }
 
 define('SMTP_HOST', 'smtp.gmail.com');
@@ -75,4 +82,3 @@ define('SMTP_PASS', 'nvax jrhx lhlx whjq');
 define('SMTP_SECURE', 'tls');
 define('MAIL_FROM', 'info@mail.com');
 define('MAIL_FROM_NAME', 'TechCome Shop');
-
