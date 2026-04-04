@@ -1,5 +1,4 @@
 <?php
-require_once "app/Controller.php";
 
 class BackAuth extends Controller
 {

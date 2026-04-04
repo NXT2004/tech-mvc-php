@@ -1,7 +1,4 @@
 <?php
-require_once "app/Controller.php";
-require_once __DIR__ . '/../app/config.php';
-require_once __DIR__ . '/../app/MailService.php';
 
 class Order extends Controller
 {

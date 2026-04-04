@@ -1,6 +1,4 @@
 <?php
-require_once "app/Controller.php";
-require_once __DIR__ . '/../app/MailService.php';
 
 class Product extends Controller
 {

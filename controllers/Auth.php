@@ -1,61 +1,7 @@
 <?php
-require_once "app/Controller.php";
-require_once __DIR__ . '/../app/config.php';
-
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
 
 class Auth extends Controller
 {
-    /**
-     * Gửi email (sử dụng PHPMailer)
-     * @param string $to
-     * @param string $subject
-     * @param string $body (HTML)
-     * @return bool
-     */
-    private function sendMail($to, $subject, $body)
-    {
-        require_once __DIR__ . '/../app/composer_autoload.php';
-        $mail = new PHPMailer(true);
-        try {
-            $mail->CharSet = 'UTF-8';
-
-            if (defined('SMTP_HOST') && SMTP_HOST) {
-                $mail->isSMTP();
-                $mail->Host = SMTP_HOST;
-                $mail->Port = defined('SMTP_PORT') && SMTP_PORT ? SMTP_PORT : 587;
-                $mail->SMTPAuth = (defined('SMTP_USER') && SMTP_USER) ? true : false;
-                if ($mail->SMTPAuth) {
-                    $mail->Username = SMTP_USER;
-                    $mail->Password = SMTP_PASS;
-                }
-                $mail->SMTPSecure = (defined('SMTP_SECURE') && SMTP_SECURE) ? SMTP_SECURE : 'tls';
-
-                $mail->SMTPOptions = [
-                    'ssl' => [
-                        'verify_peer' => false,
-                        'verify_peer_name' => false,
-                        'allow_self_signed' => true,
-                    ],
-                ];
-            } else {
-                $mail->isMail();
-            }
-
-            $from = (defined('MAIL_FROM') && MAIL_FROM) ? MAIL_FROM : 'no-reply@localhost';
-            $fromName = (defined('MAIL_FROM_NAME') && MAIL_FROM_NAME) ? MAIL_FROM_NAME : 'My Shop';
-            $mail->setFrom($from, $fromName);
-            $mail->addAddress($to);
-            $mail->isHTML(true);
-            $mail->Subject = $subject;
-            $mail->Body = $body;
-            return $mail->send();
-        } catch (Exception $e) {
-            error_log('Mail error: ' . $mail->ErrorInfo);
-            return false;
-        }
-    }
 
     /**
      * Xử lý đăng nhập (GET hiển thị form, POST xử lý)
@@ -147,7 +93,7 @@ class Auth extends Controller
             }
             $subject = 'Xác thực tài khoản - Mã OTP';
             $body = "<p>Mã xác thực của bạn là: <strong>{$otp}</strong></p>\n<p>Nhập mã này trên trang xác thực để hoàn tất đăng ký.</p>";
-            $this->sendMail($email, $subject, $body);
+            MailService::send($email, $subject, $body);
             header('Location: ' . APP_URL . '/Auth/verify?email=' . urlencode($email));
             exit;
         }
@@ -212,7 +158,7 @@ class Auth extends Controller
             $link = APP_URL . '/Auth/reset/' . $token;
             $subject = 'Yêu cầu đặt lại mật khẩu';
             $body = "<p>Để đặt lại mật khẩu, hãy truy cập liên kết sau:</p><p><a href=\"{$link}\">{$link}</a></p>";
-            $this->sendMail($email, $subject, $body);
+            MailService::send($email, $subject, $body);
             $this->renderFrontView('front/auth/RecoverView', ['success' => 'Chúng tôi đã gửi email hướng dẫn đặt lại mật khẩu.'], ['seoTitle' => 'Khôi phục mật khẩu']);
             return;
         }
