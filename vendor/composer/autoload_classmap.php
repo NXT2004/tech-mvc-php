@@ -50,7 +50,12 @@ return array(
     'Stats' => $baseDir . '/controllers/Stats.php',
     'User' => $baseDir . '/controllers/User.php',
     'UserModel' => $baseDir . '/models/UserModel.php',
+    'VnpayApiClient' => $baseDir . '/app/VnpayApiClient.php',
+    'VnpayBootstrap' => $baseDir . '/app/VnpayBootstrap.php',
+    'VnpayConfig' => $baseDir . '/app/VnpayConfig.php',
     'VnpayLogger' => $baseDir . '/app/VnpayLogger.php',
+    'VnpayPaymentService' => $baseDir . '/app/VnpayPaymentService.php',
+    'VnpaySupport' => $baseDir . '/app/VnpaySupport.php',
     'Wishlist' => $baseDir . '/controllers/Wishlist.php',
     'WishlistModel' => $baseDir . '/models/WishlistModel.php',
 );

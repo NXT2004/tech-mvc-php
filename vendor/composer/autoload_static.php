@@ -65,7 +65,12 @@ class ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba
         'Stats' => __DIR__ . '/../..' . '/controllers/Stats.php',
         'User' => __DIR__ . '/../..' . '/controllers/User.php',
         'UserModel' => __DIR__ . '/../..' . '/models/UserModel.php',
+        'VnpayApiClient' => __DIR__ . '/../..' . '/app/VnpayApiClient.php',
+        'VnpayBootstrap' => __DIR__ . '/../..' . '/app/VnpayBootstrap.php',
+        'VnpayConfig' => __DIR__ . '/../..' . '/app/VnpayConfig.php',
         'VnpayLogger' => __DIR__ . '/../..' . '/app/VnpayLogger.php',
+        'VnpayPaymentService' => __DIR__ . '/../..' . '/app/VnpayPaymentService.php',
+        'VnpaySupport' => __DIR__ . '/../..' . '/app/VnpaySupport.php',
         'Wishlist' => __DIR__ . '/../..' . '/controllers/Wishlist.php',
         'WishlistModel' => __DIR__ . '/../..' . '/models/WishlistModel.php',
     );
