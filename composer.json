@@ -2,5 +2,12 @@
     "require": {
         "phpmailer/phpmailer": "^6.11",
         "ext-pdo": "*"
+    },
+    "autoload": {
+        "classmap": [
+            "app/",
+            "controllers/",
+            "models/"
+        ]
     }
 }
