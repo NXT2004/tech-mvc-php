@@ -13,6 +13,7 @@
 <body>
 <?php
 session_start();
+require_once(__DIR__ . '/../vendor/autoload.php');
 require_once(__DIR__ . "/../app/config.php");
 require_once(__DIR__ . "/../app/MailService.php");
 require_once(__DIR__ . "/../models/OrderModel.php");

@@ -1,23 +1,47 @@
 <?php
 
-require_once __DIR__ . '/libraries/Parsedown.php';
-
-/**
- * Simple Markdown helper to render safe HTML across views.
- */
-function markdown_to_html($text)
+class Markdown
 {
-    static $parser = null;
+    private static $parser = null;
 
-    if ($parser === null) {
-        $parser = new Parsedown();
-        if (method_exists($parser, 'setSafeMode')) {
-            $parser->setSafeMode(true);
-        }
-        if (method_exists($parser, 'setBreaksEnabled')) {
-            $parser->setBreaksEnabled(true);
-        }
+    /**
+     * Render safe HTML from Markdown input.
+     * @param mixed $text
+     * @return string
+     */
+    public static function toHtml($text)
+    {
+        return self::parser()->text((string)$text);
     }
 
-    return $parser->text((string) $text);
+    /**
+     * Build the shared Parsedown instance lazily.
+     * @return Parsedown
+     */
+    private static function parser()
+    {
+        if (self::$parser === null) {
+            self::$parser = new Parsedown();
+            if (method_exists(self::$parser, 'setSafeMode')) {
+                self::$parser->setSafeMode(true);
+            }
+            if (method_exists(self::$parser, 'setBreaksEnabled')) {
+                self::$parser->setBreaksEnabled(true);
+            }
+        }
+
+        return self::$parser;
+    }
+}
+
+if (!function_exists('markdown_to_html')) {
+    /**
+     * Transitional helper wrapper while views still call the legacy function.
+     * @param mixed $text
+     * @return string
+     */
+    function markdown_to_html($text)
+    {
+        return Markdown::toHtml($text);
+    }
 }

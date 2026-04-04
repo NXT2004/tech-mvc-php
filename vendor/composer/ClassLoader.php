@@ -449,7 +449,7 @@ class ClassLoader
             return false;
         }
         if (null !== $this->apcuPrefix) {
-            $file = call_user_func('apcu_fetch', $this->apcuPrefix.$class, $hit);
+            $file = apcu_fetch($this->apcuPrefix.$class, $hit);
             if ($hit) {
                 return $file;
             }
@@ -463,7 +463,7 @@ class ClassLoader
         }
 
         if (null !== $this->apcuPrefix) {
-            call_user_func('apcu_add', $this->apcuPrefix.$class, $file);
+            apcu_add($this->apcuPrefix.$class, $file);
         }
 
         if (false === $file) {

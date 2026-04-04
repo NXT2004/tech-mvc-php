@@ -28,6 +28,7 @@ return array(
     'InfoPageModel' => $baseDir . '/models/InfoPageModel.php',
     'InventoryModel' => $baseDir . '/models/InventoryModel.php',
     'MailService' => $baseDir . '/app/MailService.php',
+    'Markdown' => $baseDir . '/app/Markdown.php',
     'NhaCungCap' => $baseDir . '/controllers/NhaCungCap.php',
     'NhaCungCapModel' => $baseDir . '/models/NhaCungCapModel.php',
     'Order' => $baseDir . '/controllers/Order.php',
