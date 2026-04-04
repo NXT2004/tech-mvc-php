@@ -10,7 +10,7 @@ class Post extends Controller
     public function show()
     {
         $this->requireAdminRole([1,3]);
-        $obj = $this->model("PostModel");
+        $obj = new PostModel();
         $keyword = isset($_GET['q']) ? trim($_GET['q']) : '';
         $sort = isset($_GET['sort']) ? $_GET['sort'] : 'date_desc';
         $from = isset($_GET['from']) ? $_GET['from'] : null;
@@ -39,7 +39,7 @@ class Post extends Controller
      */
     public function listPosts()
     {
-        $model = $this->model("PostModel");
+        $model = new PostModel();
         $keyword = isset($_GET['q']) ? trim($_GET['q']) : '';
         $sort = isset($_GET['sort']) ? $_GET['sort'] : 'date_desc';
         $from = isset($_GET['from']) ? $_GET['from'] : null;
@@ -71,7 +71,7 @@ class Post extends Controller
      */
     public function detail($id)
     {
-        $model = $this->model("PostModel");
+        $model = new PostModel();
         $post = $model->find('post', $id);
         if ($post && !empty($post['isPublished']) && $post['isPublished']) {
             require_once './views/home.php';
@@ -105,7 +105,7 @@ class Post extends Controller
             }
             // checkbox 'isPublished' may be absent when unchecked
             $isPublished = isset($_POST['isPublished']) && $_POST['isPublished'] ? 1 : 0;
-            $obj = $this->model("PostModel");
+            $obj = new PostModel();
             // model now generates its own unique id
             $obj->insert(
                 $_POST["tieuDe"],
@@ -141,7 +141,7 @@ class Post extends Controller
                 }
             }
             $isPublished = isset($_POST['isPublished']) && $_POST['isPublished'] ? 1 : 0;
-            $obj = $this->model("PostModel");
+            $obj = new PostModel();
             $obj->update(
                 $_POST["id"],
                 $_POST["tieuDe"],
@@ -165,7 +165,7 @@ class Post extends Controller
         $this->requireAdminRole([1,3]);
         if ($id !== null)
         {
-            $obj = $this->model("PostModel");
+            $obj = new PostModel();
             $obj->delete("post", $id);
         }
         header("Location: ?url=Post/show");

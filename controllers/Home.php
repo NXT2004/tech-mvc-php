@@ -9,10 +9,10 @@ class Home extends Controller
      */
     public function show()
     {
-        $productModel = $this->model("ProductModel");
-        $settingModel = $this->model("HomeSettingModel");
-        $postModel = $this->model("PostModel");
-        $moduleModel = $this->model("HomeModuleModel");
+        $productModel = new ProductModel();
+        $settingModel = new HomeSettingModel();
+        $postModel = new PostModel();
+        $moduleModel = new HomeModuleModel();
 
         $settings = $settingModel->getSettings();
         $modules = $moduleModel->getModules(true);
@@ -70,11 +70,11 @@ class Home extends Controller
      */
     public function detail($id)
     {
-        $model = $this->model("ProductModel");
+        $model = new ProductModel();
         $product = $model->find('sp', $id);
         $provider = null;
         if ($product && !empty($product['idNCC'])) {
-            $nccModel = $this->model('NhaCungCapModel');
+            $nccModel = new NhaCungCapModel();
             $provider = $nccModel->getById($product['idNCC']);
         }
         if ($product) {

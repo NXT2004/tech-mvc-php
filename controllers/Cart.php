@@ -18,7 +18,7 @@ class Cart extends Controller
         // If user logged in, load cart from DB and sync to session
         if (isset($_SESSION['user'])) {
             $userId = $_SESSION['user']['id'];
-            $cartModel = $this->model('CartModel');
+            $cartModel = new CartModel();
             $dbCart = $cartModel->getCartItemsByUser($userId);
             // if session cart exists (guest) and dbCart empty, persist session cart
             if (isset($_SESSION['cart']) && !empty($_SESSION['cart']) && empty($dbCart)) {
@@ -37,7 +37,7 @@ class Cart extends Controller
         $total = 0.0;
         $warnings = [];
 
-        $productModel = $this->model('ProductModel');
+        $productModel = new ProductModel();
 
         foreach ($cart as $id => $qty) {
             $product = $productModel->find('sp', $id);
@@ -95,7 +95,7 @@ class Cart extends Controller
             exit;
         }
 
-        $productModel = $this->model('ProductModel');
+        $productModel = new ProductModel();
         $product = $productModel->find('sp', $id);
         if (!$product) {
             header('Location: ' . APP_URL . '/Home/show');
@@ -120,7 +120,7 @@ class Cart extends Controller
 
         // if user logged in, persist to DB as well
         if (isset($_SESSION['user'])) {
-            $cartModel = $this->model('CartModel');
+            $cartModel = new CartModel();
             $cartModel->setItemQuantity($_SESSION['user']['id'], $id, $newQty);
             // ensure session reflects DB
             $_SESSION['cart'] = $cartModel->getCartItemsByUser($_SESSION['user']['id']);
@@ -150,7 +150,7 @@ class Cart extends Controller
 
         // if user logged in, remove from DB too
         if (isset($_SESSION['user'])) {
-            $cartModel = $this->model('CartModel');
+            $cartModel = new CartModel();
             $cartModel->removeItem($_SESSION['user']['id'], $id);
             // ensure session reflects DB
             $_SESSION['cart'] = $cartModel->getCartItemsByUser($_SESSION['user']['id']);
@@ -181,7 +181,7 @@ class Cart extends Controller
             exit;
         }
 
-        $productModel = $this->model('ProductModel');
+        $productModel = new ProductModel();
         $product = $productModel->find('sp', $id);
         if (!$product) {
             $_SESSION['cart_alert'] = 'Sản phẩm không tồn tại.';
@@ -196,7 +196,7 @@ class Cart extends Controller
                 unset($_SESSION['cart'][$id]);
             }
             if (isset($_SESSION['user'])) {
-                $cartModel = $this->model('CartModel');
+                $cartModel = new CartModel();
                 $cartModel->setItemQuantity($_SESSION['user']['id'], $id, 0);
             }
             $_SESSION['cart_alert'] = 'Sản phẩm "' . ($product['tenSP'] ?? $id) . '" đã hết hàng và bị gỡ khỏi giỏ.';
@@ -211,7 +211,7 @@ class Cart extends Controller
 
         $_SESSION['cart'][$id] = $qty;
         if (isset($_SESSION['user'])) {
-            $cartModel = $this->model('CartModel');
+            $cartModel = new CartModel();
             $cartModel->setItemQuantity($_SESSION['user']['id'], $id, $qty);
             $_SESSION['cart'] = $cartModel->getCartItemsByUser($_SESSION['user']['id']);
         }

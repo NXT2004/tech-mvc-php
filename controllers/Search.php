@@ -18,9 +18,9 @@ class Search extends Controller
         $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
         $perPage = isset($_GET['per_page']) ? max(1, (int)$_GET['per_page']) : 24;
 
-        $productModel = $this->model('ProductModel');
-        $productTypeModel = $this->model('ProductTypeModel');
-        $supplierModel = $this->model('NhaCungCapModel');
+        $productModel = new ProductModel();
+        $productTypeModel = new ProductTypeModel();
+        $supplierModel = new NhaCungCapModel();
 
         // Server-side validation: if both priceFrom and priceTo provided, require priceFrom < priceTo
         if ($priceFrom !== null && $priceTo !== null) {

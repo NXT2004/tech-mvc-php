@@ -11,7 +11,7 @@ class NhaCungCap extends Controller
     public function show()
     {
         $this->ensureAdmin();
-        $model = $this->model('NhaCungCapModel');
+        $model = new NhaCungCapModel();
         $keyword = isset($_GET['q']) ? trim($_GET['q']) : '';
         $status = isset($_GET['status']) ? $_GET['status'] : 'all';
         $status = in_array($status, ['all','active','inactive'], true) ? $status : 'all';
@@ -49,7 +49,7 @@ class NhaCungCap extends Controller
             $moTa = trim($_POST['moTa'] ?? '') ?: null;
             $trangThai = in_array($_POST['trangThai'] ?? 'active', ['active','inactive']) ? $_POST['trangThai'] : 'active';
 
-            $model = $this->model('NhaCungCapModel');
+            $model = new NhaCungCapModel();
             $model->insert($id, $tenNCC, $email, $dienThoai, $diaChi, $website, $moTa, $trangThai);
         }
         header('Location: ' . APP_URL . '/NhaCungCap/show');
@@ -82,7 +82,7 @@ class NhaCungCap extends Controller
                 }
             }
 
-            $model = $this->model('NhaCungCapModel');
+            $model = new NhaCungCapModel();
             $model->update($id, $tenNCC, $email, $dienThoai, $diaChi, $website, $moTa, $trangThai, $hopDong);
         }
         header('Location: ' . APP_URL . '/NhaCungCap/show');
@@ -95,7 +95,7 @@ class NhaCungCap extends Controller
         if (!$id && isset($_GET['id'])) $id = $_GET['id'];
         if ($id) {
             // Xóa toàn bộ sản phẩm thuộc NCC này trước để tránh vướng tồn kho/inventory
-            $productModel = $this->model('ProductModel');
+            $productModel = new ProductModel();
             $products = $productModel->getBySupplier($id);
             if (!empty($products)) {
                 foreach ($products as $p) {
@@ -104,7 +104,7 @@ class NhaCungCap extends Controller
                     }
                 }
             }
-            $model = $this->model('NhaCungCapModel');
+            $model = new NhaCungCapModel();
             $model->delete('nhacungcap', $id);
         }
         header('Location: ' . APP_URL . '/NhaCungCap/show');

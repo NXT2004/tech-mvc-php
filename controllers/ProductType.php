@@ -14,7 +14,7 @@ class ProductType extends Controller
         $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
         $perPage = isset($_GET['per_page']) ? max(1, (int)$_GET['per_page']) : 15;
 
-        $obj = $this->model("ProductTypeModel");
+        $obj = new ProductTypeModel();
         $result = $obj->searchTypes($keyword, $page, $perPage);
 
         $this->view("admin", [
@@ -36,7 +36,7 @@ class ProductType extends Controller
         $this->requireAdminRole([1,2]);
         if ($_POST)
         {
-            $obj = $this->model("ProductTypeModel");
+            $obj = new ProductTypeModel();
             $obj->insert(
                 $_POST["id"],
                 $_POST["tenLoaiSP"],
@@ -56,7 +56,7 @@ class ProductType extends Controller
         $this->requireAdminRole([1,2]);
         if ($_POST)
         {
-            $obj = $this->model("ProductTypeModel");
+            $obj = new ProductTypeModel();
             $obj->update(
                 $_POST["id"],
                 $_POST["tenLoaiSP"],
@@ -77,14 +77,14 @@ class ProductType extends Controller
         $this->requireAdminRole([1,2]);
         if ($id !== null)
         {
-            $productModel = $this->model("ProductModel");
+            $productModel = new ProductModel();
             $products = $productModel->getIdsByType($id);
             if (!empty($products)) {
                 foreach ($products as $pid) {
                     $productModel->deleteWithRelations($pid);
                 }
             }
-            $obj = $this->model("ProductTypeModel");
+            $obj = new ProductTypeModel();
             $obj->delete("loaiSP", $id);
         }
         header("Location: ?url=ProductType/show");

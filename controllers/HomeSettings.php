@@ -9,10 +9,10 @@ class HomeSettings extends Controller
     public function show()
     {
         $this->requireAdminRole($this->allowedRoles);
-        $moduleModel = $this->model("HomeModuleModel");
-        $productModel = $this->model("ProductModel");
-        $postModel = $this->model("PostModel");
-        $infoModel = $this->model("InfoPageModel");
+        $moduleModel = new HomeModuleModel();
+        $productModel = new ProductModel();
+        $postModel = new PostModel();
+        $infoModel = new InfoPageModel();
 
         $modules = $moduleModel->getModules();
         $products = $productModel->getAllProducts();
@@ -58,7 +58,7 @@ class HomeSettings extends Controller
     public function save()
     {
         $this->requireAdminRole($this->allowedRoles);
-        $moduleModel = $this->model("HomeModuleModel");
+        $moduleModel = new HomeModuleModel();
 
         $payload = [];
         if (!empty($_POST['modules_payload'])) {
@@ -98,7 +98,7 @@ class HomeSettings extends Controller
     public function saveInfo()
     {
         $this->requireAdminRole($this->allowedRoles);
-        $infoModel = $this->model("InfoPageModel");
+        $infoModel = new InfoPageModel();
         $content = isset($_POST['info_content']) ? $_POST['info_content'] : '';
         $currentFile = isset($_POST['info_current_file']) ? $_POST['info_current_file'] : null;
         $mode = isset($_POST['info_save_mode']) ? $_POST['info_save_mode'] : 'update';
@@ -112,7 +112,7 @@ class HomeSettings extends Controller
     public function deleteInfo()
     {
         $this->requireAdminRole($this->allowedRoles);
-        $infoModel = $this->model("InfoPageModel");
+        $infoModel = new InfoPageModel();
         $file = isset($_POST['info_file']) ? $_POST['info_file'] : null;
         $status = ($file && $infoModel->deletePage($file)) ? 'deleted' : 'error';
 
@@ -123,7 +123,7 @@ class HomeSettings extends Controller
     public function setInfoActive()
     {
         $this->requireAdminRole($this->allowedRoles);
-        $infoModel = $this->model("InfoPageModel");
+        $infoModel = new InfoPageModel();
         $file = isset($_POST['info_file']) ? $_POST['info_file'] : null;
         $status = ($file && $infoModel->setActiveFileName($file)) ? 'activated' : 'error';
         header('Location: ' . APP_URL . '/HomeSettings/show?tab=info&info_status=' . $status . '&info_file=' . urlencode((string)$file));
@@ -135,7 +135,7 @@ class HomeSettings extends Controller
         $this->requireAdminRole($this->allowedRoles);
         header('Content-Type: application/json');
 
-        $infoModel = $this->model("InfoPageModel");
+        $infoModel = new InfoPageModel();
         $file = isset($_POST['info_file']) ? $_POST['info_file'] : null;
         if (!$file || empty($_FILES['info_image'])) {
             echo json_encode(['status' => 'error', 'message' => 'Thiếu file hoặc tên trang.']);

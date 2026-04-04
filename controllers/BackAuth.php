@@ -14,7 +14,7 @@ class BackAuth extends Controller
             $username = isset($_POST['username']) ? trim($_POST['username']) : '';
             $password = isset($_POST['password']) ? $_POST['password'] : '';
 
-            $userModel = $this->model('UserModel');
+            $userModel = new UserModel();
             $user = $userModel->findByUsername($username);
 
             if (!$user || !password_verify($password, $user['password']) || !isset($user['role']) || (int)$user['role'] === 0) {

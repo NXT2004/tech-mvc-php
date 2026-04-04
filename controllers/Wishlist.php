@@ -24,9 +24,9 @@ class Wishlist extends Controller
         $hasDiscount = !empty($_GET['promo']);
         $sort = isset($_GET['sort']) ? $_GET['sort'] : null;
 
-        $wishlistModel = $this->model('WishlistModel');
-        $typesModel = $this->model('ProductTypeModel');
-        $supplierModel = $this->model('NhaCungCapModel');
+        $wishlistModel = new WishlistModel();
+        $typesModel = new ProductTypeModel();
+        $supplierModel = new NhaCungCapModel();
 
         $itemsRaw = $wishlistModel->listItems($user['id'], [
             'q' => $q,
@@ -90,7 +90,7 @@ class Wishlist extends Controller
             exit;
         }
 
-        $productModel = $this->model('ProductModel');
+        $productModel = new ProductModel();
         $product = $productModel->find('sp', $productId);
         if (!$product) {
             $_SESSION['wishlist_alert'] = 'Sản phẩm không tồn tại.';
@@ -98,7 +98,7 @@ class Wishlist extends Controller
             exit;
         }
 
-        $wishlistModel = $this->model('WishlistModel');
+        $wishlistModel = new WishlistModel();
         $ok = $wishlistModel->addItem($_SESSION['user']['id'], $productId);
         $_SESSION['wishlist_alert'] = $ok ? 'Đã thêm vào danh sách yêu thích.' : 'Không thể thêm vào danh sách yêu thích.';
 
@@ -107,7 +107,7 @@ class Wishlist extends Controller
         if ($ok && $km > 0) {
             $userEmail = $_SESSION['user']['email'] ?? null;
             if (!$userEmail) {
-                $userModel = $this->model('UserModel');
+                $userModel = new UserModel();
                 $userData = $userModel->getById($_SESSION['user']['id']);
                 $userEmail = $userData['email'] ?? null;
             }
@@ -140,7 +140,7 @@ class Wishlist extends Controller
             header('Location: ' . APP_URL . '/Wishlist/show');
             exit;
         }
-        $wishlistModel = $this->model('WishlistModel');
+        $wishlistModel = new WishlistModel();
         $wishlistModel->removeItem($_SESSION['user']['id'], $productId);
         $_SESSION['wishlist_alert'] = 'Đã xóa sản phẩm khỏi danh sách yêu thích.';
         header('Location: ' . APP_URL . '/Wishlist/show');

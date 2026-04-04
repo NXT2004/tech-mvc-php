@@ -70,12 +70,11 @@ class ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba
 
     public static function getInitializer(ClassLoader $loader)
     {
-        return static function () use ($loader) {
-            foreach (ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba::$prefixDirsPsr4 as $prefix => $dirs) {
-                $loader->setPsr4($prefix, $dirs);
-            }
+        return \Closure::bind(function () use ($loader) {
+            $loader->prefixLengthsPsr4 = ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba::$classMap;
 
-            $loader->addClassMap(ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba::$classMap);
-        };
+        }, null, ClassLoader::class);
     }
 }

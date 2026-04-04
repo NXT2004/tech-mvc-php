@@ -9,7 +9,7 @@ class Feedback extends Controller
     public function show()
     {
         $this->ensureSession();
-        $model = $this->model('FeedbackModel');
+        $model = new FeedbackModel();
         $categories = $model->getActiveCategories();
         $token = $this->generateCsrfToken();
 
@@ -47,7 +47,7 @@ class Feedback extends Controller
             exit;
         }
 
-        $model = $this->model('FeedbackModel');
+        $model = new FeedbackModel();
         $userId = isset($_SESSION['user']['id']) ? $_SESSION['user']['id'] : null;
         $ok = $model->insertFeedback([
             'user_id' => $userId,
@@ -74,9 +74,9 @@ class Feedback extends Controller
     public function admin()
     {
         $this->requireAdminRole([1,3]);
-        $model = $this->model('FeedbackModel');
+        $model = new FeedbackModel();
         $model->ensureSeedCategories();
-        $ratingModel = $this->model('RatingModel');
+        $ratingModel = new RatingModel();
 
         $activeTab = isset($_GET['tab']) ? $_GET['tab'] : 'feedback';
         $feedbackTab = isset($_GET['fb_tab']) ? $_GET['fb_tab'] : 'list';
@@ -167,7 +167,7 @@ class Feedback extends Controller
         $keyName = isset($_POST['key_name']) ? trim($_POST['key_name']) : '';
         $title = isset($_POST['title']) ? trim($_POST['title']) : '';
         $isActive = isset($_POST['is_active']) ? 1 : 0;
-        $model = $this->model('FeedbackModel');
+        $model = new FeedbackModel();
         $ok = $id
             ? $model->updateCategory($id, $keyName, $title, $isActive)
             : $model->createCategory($keyName, $title, $isActive);
@@ -187,7 +187,7 @@ class Feedback extends Controller
             exit;
         }
         $id = isset($_POST['id']) ? (int)$_POST['id'] : null;
-        $model = $this->model('FeedbackModel');
+        $model = new FeedbackModel();
         $ok = $id ? $model->deleteCategory($id) : false;
         $_SESSION['feedback_admin_msg'] = $ok ? 'Đã xóa danh mục.' : 'Không thể xóa danh mục.';
         header('Location: ' . APP_URL . '/Feedback/admin?tab=feedback&fb_tab=categories');
@@ -206,7 +206,7 @@ class Feedback extends Controller
         }
         $id = isset($_POST['feedback_id']) ? (int)$_POST['feedback_id'] : null;
         $status = isset($_POST['status']) ? $_POST['status'] : 'pending';
-        $model = $this->model('FeedbackModel');
+        $model = new FeedbackModel();
         $ok = $model->updateFeedbackStatus($id, $status);
         $_SESSION['feedback_admin_msg'] = $ok ? 'Đã cập nhật trạng thái.' : 'Không thể cập nhật trạng thái.';
         header('Location: ' . APP_URL . '/Feedback/admin?tab=feedback&fb_tab=list');

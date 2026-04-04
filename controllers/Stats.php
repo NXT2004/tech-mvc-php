@@ -21,7 +21,7 @@ class Stats extends Controller
     {
         $this->requireAdminRole([1,2,4]);
         list($from, $to) = $this->parseRange(14);
-        $orderModel = $this->model('OrderModel');
+        $orderModel = new OrderModel();
         $data = $orderModel->getDailyRevenue($from, $to);
         $this->json(['from' => $from, 'to' => $to, 'data' => $data]);
     }
@@ -31,7 +31,7 @@ class Stats extends Controller
         $this->requireAdminRole([1,2,4]);
         list($from, $to) = $this->parseRange(30);
         $mode = isset($_GET['mode']) ? $_GET['mode'] : 'day';
-        $orderModel = $this->model('OrderModel');
+        $orderModel = new OrderModel();
         $data = $orderModel->getAggregateRevenue($mode, $from, $to);
         $this->json(['from' => $from, 'to' => $to, 'mode' => $mode, 'data' => $data]);
     }
@@ -45,7 +45,7 @@ class Stats extends Controller
         $minQty = isset($_GET['minQty']) ? max(0, (int)$_GET['minQty']) : 0;
         $ascending = $type === 'slow';
 
-        $detailModel = $this->model('OrderDetailModel');
+        $detailModel = new OrderDetailModel();
         $data = $detailModel->getProductSales($from, $to, $limit, $ascending, $minQty);
         $this->json(['from' => $from, 'to' => $to, 'type' => $type, 'data' => $data]);
     }

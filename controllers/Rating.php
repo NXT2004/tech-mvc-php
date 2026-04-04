@@ -15,7 +15,7 @@ class Rating extends Controller
         $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
         $perPage = isset($_GET['per_page']) ? max(1, (int)$_GET['per_page']) : 10;
 
-        $model = $this->model('RatingModel');
+        $model = new RatingModel();
         $res = $model->listByProduct($productId, $page, $perPage, true);
 
         // if requested as JSON
@@ -101,7 +101,7 @@ class Rating extends Controller
             }
         }
 
-        $model = $this->model('RatingModel');
+        $model = new RatingModel();
         $userId = isset($_SESSION['user']) ? $_SESSION['user']['id'] : null;
         $ip = $_SERVER['REMOTE_ADDR'] ?? null;
         $id = $model->insertRating([
@@ -132,7 +132,7 @@ class Rating extends Controller
             echo json_encode(['average' => 0, 'count' => 0]);
             return;
         }
-        $model = $this->model('RatingModel');
+        $model = new RatingModel();
         $res = $model->getAverage($productId);
         header('Content-Type: application/json');
         echo json_encode($res);
@@ -142,7 +142,7 @@ class Rating extends Controller
     public function adminList()
     {
         $this->requireAdminRole([1,3]);
-        $model = $this->model('RatingModel');
+        $model = new RatingModel();
         $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
         $perPage = isset($_GET['per_page']) ? max(1, (int)$_GET['per_page']) : 15;
         $productId = isset($_GET['product_id']) ? $_GET['product_id'] : null;
@@ -179,7 +179,7 @@ class Rating extends Controller
         $action = isset($_POST['action']) ? $_POST['action'] : 'hide';
         if (!$ratingId) { header('Location: ' . APP_URL . '/Rating/adminList'); exit; }
         $flag = ($action === 'show') ? 1 : 0;
-        $model = $this->model('RatingModel');
+        $model = new RatingModel();
         $model->hideRating($ratingId, $flag);
         header('Location: ' . APP_URL . '/Rating/adminList');
         exit;
@@ -191,7 +191,7 @@ class Rating extends Controller
         $this->requireAdminRole([1,3]);
         $ratingId = isset($_POST['rating_id']) ? $_POST['rating_id'] : null;
         if (!$ratingId) { header('Location: ' . APP_URL . '/Rating/adminList'); exit; }
-        $model = $this->model('RatingModel');
+        $model = new RatingModel();
         $model->deleteRating($ratingId);
         header('Location: ' . APP_URL . '/Rating/adminList');
         exit;

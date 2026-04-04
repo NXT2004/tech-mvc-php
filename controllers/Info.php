@@ -9,7 +9,7 @@ class Info extends Controller
      */
     public function show()
     {
-        $model = $this->model("InfoPageModel");
+        $model = new InfoPageModel();
         $files = $model->listPages();
         $selected = $model->getActiveFileName();
         if (!$selected) {

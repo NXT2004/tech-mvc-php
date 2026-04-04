@@ -8,7 +8,7 @@ class Discount extends Controller
     {
         $this->requireAdminRole([1,4]);
 
-        $model = $this->model('DiscountModel');
+        $model = new DiscountModel();
         $keyword = isset($_GET['q']) ? trim($_GET['q']) : '';
         $status = isset($_GET['status']) ? $_GET['status'] : '';
         $sort = isset($_GET['sort']) ? $_GET['sort'] : 'start_desc';
@@ -33,7 +33,7 @@ class Discount extends Controller
     {
         $this->requireAdminRole([1,4]);
 
-        $model = $this->model('DiscountModel');
+        $model = new DiscountModel();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $data = [
                 'id' => trim($_POST['id']),
@@ -53,7 +53,7 @@ class Discount extends Controller
             $categories = isset($_POST['categories']) ? $_POST['categories'] : [];
             $suppliers = isset($_POST['suppliers']) ? $_POST['suppliers'] : [];
             if ($ok) {
-                $dm = $this->model('DiscountModel');
+                $dm = new DiscountModel();
                 $dm->setLinkedProducts($data['id'], $products);
                 $dm->setLinkedCategories($data['id'], $categories);
                 $dm->setLinkedSuppliers($data['id'], $suppliers);
@@ -70,7 +70,7 @@ class Discount extends Controller
     {
         $this->requireAdminRole([1,4]);
 
-        $model = $this->model('DiscountModel');
+        $model = new DiscountModel();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $data = [
                 'tenKM' => trim($_POST['tenKM']),
@@ -89,7 +89,7 @@ class Discount extends Controller
             $categories = isset($_POST['categories']) ? $_POST['categories'] : [];
             $suppliers = isset($_POST['suppliers']) ? $_POST['suppliers'] : [];
             if ($ok) {
-                $dm = $this->model('DiscountModel');
+                $dm = new DiscountModel();
                 $dm->setLinkedProducts($id, $products);
                 $dm->setLinkedCategories($id, $categories);
                 $dm->setLinkedSuppliers($id, $suppliers);
@@ -106,7 +106,7 @@ class Discount extends Controller
     {
         $this->requireAdminRole([1,4]);
 
-        $model = $this->model('DiscountModel');
+        $model = new DiscountModel();
         $model->deleteByCode($id);
         header('Location: ' . APP_URL . '/Discount/show');
         exit;
@@ -127,7 +127,7 @@ class Discount extends Controller
         // Build items list from session cart if available
         if (session_status() === PHP_SESSION_NONE) session_start();
         $items = [];
-        $productModel = $this->model('ProductModel');
+        $productModel = new ProductModel();
         if (isset($_SESSION['cart']) && !empty($_SESSION['cart'])) {
             foreach ($_SESSION['cart'] as $pid => $qty) {
                 $p = $productModel->find('sp', $pid);
@@ -142,7 +142,7 @@ class Discount extends Controller
 
         $userId = isset($_SESSION['user']['id']) ? $_SESSION['user']['id'] : null;
 
-        $model = $this->model('DiscountModel');
+        $model = new DiscountModel();
         $res = $model->validateCodeExtended($code, $total, $items, $userId);
 
         header('Content-Type: application/json');

@@ -26,7 +26,7 @@ class User extends Controller
         $aPerPage = isset($_GET['a_per_page']) ? max(1, (int)$_GET['a_per_page']) : 15;
         $aRole = isset($_GET['a_role']) && $_GET['a_role'] !== '' ? (int)$_GET['a_role'] : null;
 
-        $userModel = $this->model('UserModel');
+        $userModel = new UserModel();
         $usersResult = $userModel->searchUsersPaginated($uKeyword, $uStatus, $uSort, $uPage, $uPerPage, 0, null);
         $adminsResult = $userModel->searchUsersPaginated($aKeyword, $aStatus, $aSort, $aPage, $aPerPage, $aRole, 0);
 
@@ -65,7 +65,7 @@ class User extends Controller
             header('Location: ' . APP_URL . '/User/adminList');
             exit;
         }
-        $userModel = $this->model('UserModel');
+        $userModel = new UserModel();
         $user = $userModel->getById($id);
         if (!$user) {
             header('Location: ' . APP_URL . '/User/adminList');
@@ -76,7 +76,7 @@ class User extends Controller
         if (isset($user['role']) && (int)$user['role'] === 0) {
             $from = isset($_GET['from']) ? $_GET['from'] : date('Y-m-d', strtotime('-30 days'));
             $to = isset($_GET['to']) ? $_GET['to'] : date('Y-m-d');
-            $orderModel = $this->model('OrderModel');
+            $orderModel = new OrderModel();
             $orderStats = $orderModel->getUserOrderStats($user['id'], $from, $to);
         } else {
             $from = null;
@@ -104,7 +104,7 @@ class User extends Controller
             exit;
         }
         $disable = isset($_POST['disable']) ? (bool)$_POST['disable'] : false;
-        $userModel = $this->model('UserModel');
+        $userModel = new UserModel();
         $userModel->setDisabled($id, $disable);
         $return = isset($_POST['return_to']) ? $_POST['return_to'] : (APP_URL . '/User/adminList');
         header('Location: ' . $return);
@@ -131,7 +131,7 @@ class User extends Controller
             header('Location: ' . APP_URL . '/User/adminList');
             exit;
         }
-        $userModel = $this->model('UserModel');
+        $userModel = new UserModel();
         $userModel->setRole($id, $newRole);
         $return = isset($_POST['return_to']) ? $_POST['return_to'] : (APP_URL . '/User/adminList');
         header('Location: ' . $return);

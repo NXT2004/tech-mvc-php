@@ -3,7 +3,8 @@
 class Controller
 {
     /**
-     * Transitional model factory until controllers instantiate concrete models directly.
+     * Transitional model factory for remaining legacy call sites outside controllers.
+     * @deprecated Remove once legacy views stop creating their own dependencies.
      * @param string $model
      * @return object
      */

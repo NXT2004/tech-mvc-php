@@ -37,10 +37,10 @@ class PurchaseOrder extends Controller
     public function createPage()
     {
         $this->ensureAdmin();
-        $nccModel = $this->model('NhaCungCapModel');
+        $nccModel = new NhaCungCapModel();
         $suppliers = $nccModel->getAll();
 
-        $productModel = $this->model('ProductModel');
+        $productModel = new ProductModel();
         $productsBySupplier = [];
         foreach ($suppliers as $s) {
             if (!empty($s['id'])) {
@@ -48,7 +48,7 @@ class PurchaseOrder extends Controller
             }
         }
 
-        $typeModel = $this->model('ProductTypeModel');
+        $typeModel = new ProductTypeModel();
         $types = $typeModel->getAllTypes();
 
         $this->view('admin', [
@@ -77,7 +77,7 @@ class PurchaseOrder extends Controller
         if (!empty($newSupplier['id']) && !empty($newSupplier['tenNCC'])) {
             $this->logPurchaseOrder('info', 'Detected new_supplier payload', ['new_supplier' => $newSupplier]);
              $supplierId = $newSupplier['id'];
-             $nccModel = $this->model('NhaCungCapModel');
+             $nccModel = new NhaCungCapModel();
              $inserted = $nccModel->insert(
                  $newSupplier['id'],
                  $newSupplier['tenNCC'],
@@ -122,7 +122,7 @@ class PurchaseOrder extends Controller
          }
 
          $items = [];
-         $productModel = $this->model('ProductModel');
+         $productModel = new ProductModel();
          foreach ($productIds as $idx => $pid) {
              $pid = trim($pid);
              $qty = isset($quantities[$idx]) ? (int)$quantities[$idx] : 0;
@@ -181,7 +181,7 @@ class PurchaseOrder extends Controller
              $this->redirectToCreate('Vui lòng nhập ít nhất một sản phẩm hợp lệ.');
          }
 
-         $poModel = $this->model('PurchaseOrderModel');
+         $poModel = new PurchaseOrderModel();
          $poModel->createOrder($supplierId, $expected, $note, $items);
 
         $this->logPurchaseOrder('info', 'Purchase order created', ['supplierId' => $supplierId, 'items_count' => count($items)]);
@@ -197,7 +197,7 @@ class PurchaseOrder extends Controller
             header('Location: ' . APP_URL . '/Order/adminList');
             exit;
         }
-        $poModel = $this->model('PurchaseOrderModel');
+        $poModel = new PurchaseOrderModel();
         $order = $poModel->getById($id);
         if (!$order) {
             header('Location: ' . APP_URL . '/Order/adminList');
@@ -219,7 +219,7 @@ class PurchaseOrder extends Controller
             header('Location: ' . APP_URL . '/Order/adminList');
             exit;
         }
-        $poModel = $this->model('PurchaseOrderModel');
+        $poModel = new PurchaseOrderModel();
         $poModel->updateStatus($id, $status);
         header('Location: ' . APP_URL . '/Order/adminList');
         exit;
@@ -254,7 +254,7 @@ class PurchaseOrder extends Controller
             exit;
         }
 
-        $nccModel = $this->model('NhaCungCapModel');
+        $nccModel = new NhaCungCapModel();
         $existing = $nccModel->getById($id);
         if ($existing) {
             $this->logPurchaseOrder('info', 'addSupplierAjax existing supplier', ['id' => $id]);

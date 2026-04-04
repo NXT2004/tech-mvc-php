@@ -20,7 +20,7 @@ class Order extends Controller
         }
         $cartModel = null;
         if (isset($_SESSION['user'])) {
-            $cartModel = $this->model('CartModel');
+            $cartModel = new CartModel();
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -47,11 +47,11 @@ class Order extends Controller
                 exit;
             }
 
-            $productModel = $this->model('ProductModel');
-            $inventoryModel = $this->model('InventoryModel');
-            $orderModel = $this->model('OrderModel');
-            $orderDetailModel = $this->model('OrderDetailModel');
-            $discountModel = $this->model('DiscountModel');
+            $productModel = new ProductModel();
+            $inventoryModel = new InventoryModel();
+            $orderModel = new OrderModel();
+            $orderDetailModel = new OrderDetailModel();
+            $discountModel = new DiscountModel();
 
             $total = 0;
             $items = [];
@@ -182,7 +182,7 @@ class Order extends Controller
 
             // Clear cart (session + DB) and pending discount
             if (isset($_SESSION['user'])) {
-                $cartModel = $cartModel ?: $this->model('CartModel');
+                $cartModel = $cartModel ?: new CartModel();
                 $cartModel->clearCart($_SESSION['user']['id']);
             }
             unset($_SESSION['cart']);
@@ -219,7 +219,7 @@ class Order extends Controller
         }
         $items = [];
         $total = 0;
-        $productModel = $this->model('ProductModel');
+        $productModel = new ProductModel();
         foreach ($cart as $id => $qty) {
             $product = $productModel->find('sp', $id);
             if (!$product) continue;
@@ -254,14 +254,14 @@ class Order extends Controller
             header('Location: ' . APP_URL . '/Home/show');
             exit;
         }
-        $orderModel = $this->model('OrderModel');
+        $orderModel = new OrderModel();
         $order = $orderModel->find('orders', $orderId);
-        $orderDetailModel = $this->model('OrderDetailModel');
+        $orderDetailModel = new OrderDetailModel();
         $details = $orderDetailModel->getOrderDetails($orderId);
 
         // enrich details with provider info when possible
-        $productModel = $this->model('ProductModel');
-        $nccModel = $this->model('NhaCungCapModel');
+        $productModel = new ProductModel();
+        $nccModel = new NhaCungCapModel();
         foreach ($details as &$d) {
             if (!empty($d['idSP'])) {
                 $prod = $productModel->find('sp', $d['idSP']);
@@ -291,7 +291,7 @@ class Order extends Controller
             exit;
         }
 
-        $orderModel = $this->model('OrderModel');
+        $orderModel = new OrderModel();
         $userId = $_SESSION['user']['id'];
         $orders = $orderModel->getOrdersByUser($userId);
         require_once './views/home.php';
@@ -317,14 +317,14 @@ class Order extends Controller
             header('Location: ' . APP_URL . '/Order/history');
             exit;
         }
-        $orderModel = $this->model('OrderModel');
+        $orderModel = new OrderModel();
         $order = $orderModel->find('orders', $orderId);
-        $orderDetailModel = $this->model('OrderDetailModel');
+        $orderDetailModel = new OrderDetailModel();
         $details = $orderDetailModel->getOrderDetails($orderId);
 
         // attach provider info per detail
-        $productModel = $this->model('ProductModel');
-        $nccModel = $this->model('NhaCungCapModel');
+        $productModel = new ProductModel();
+        $nccModel = new NhaCungCapModel();
         foreach ($details as &$d) {
             if (!empty($d['idSP'])) {
                 $prod = $productModel->find('sp', $d['idSP']);
@@ -345,7 +345,7 @@ class Order extends Controller
     {
         $this->requireAdminRole([1,2]);
 
-        $model = $this->model('OrderModel');
+        $model = new OrderModel();
         $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
         $perPage = isset($_GET['per_page']) ? max(1, (int)$_GET['per_page']) : 15;
         $keyword = isset($_GET['q']) ? trim($_GET['q']) : '';
@@ -354,7 +354,7 @@ class Order extends Controller
         $dateFrom = isset($_GET['from']) ? $_GET['from'] : null;
         $dateTo = isset($_GET['to']) ? $_GET['to'] : null;
         $res = $model->getAllOrders($page, $perPage, $keyword, $status, $sort, $dateFrom, $dateTo);
-        $poModel = $this->model('PurchaseOrderModel');
+        $poModel = new PurchaseOrderModel();
         $poPage = isset($_GET['po_page']) ? max(1, (int)$_GET['po_page']) : 1;
         $poPer = isset($_GET['po_per']) ? max(1, (int)$_GET['po_per']) : 15;
         $poStatus = isset($_GET['po_status']) ? $_GET['po_status'] : '';
@@ -397,19 +397,19 @@ class Order extends Controller
         $info = isset($_POST['info']) ? $_POST['info'] : null;
         if (!$orderId || !$info) { header('Location: ' . APP_URL . '/Order/adminList'); exit; }
 
-        $model = $this->model('OrderModel');
+        $model = new OrderModel();
         $current = $model->find('orders', $orderId);
         $updated = $model->updateInfo($orderId, $info);
         if ($current && $current['info'] !== 'cancelled' && $info === 'cancelled') {
-            $detailModel = $this->model('OrderDetailModel');
-            $inventoryModel = $this->model('InventoryModel');
+            $detailModel = new OrderDetailModel();
+            $inventoryModel = new InventoryModel();
             $details = $detailModel->getOrderDetails($orderId);
             foreach ($details as $d) {
                 $inventoryModel->adjustStock($d['idSP'], (int)$d['soLuong'], 'adjust', 'Cancel order ' . $orderId);
             }
         }
         if ($updated && $current && (($current['info'] ?? null) !== $info)) {
-            $detailModel = $this->model('OrderDetailModel');
+            $detailModel = new OrderDetailModel();
             $details = $detailModel->getOrderDetails($orderId);
             $orderForMail = $model->find('orders', $orderId);
             if (!empty($orderForMail['email'])) {
@@ -428,14 +428,14 @@ class Order extends Controller
         $this->requireAdminRole([1,2]);
         if (!$orderId) { header('Location: ' . APP_URL . '/Order/adminList'); exit; }
 
-        $orderModel = $this->model('OrderModel');
+        $orderModel = new OrderModel();
         $order = $orderModel->find('orders', $orderId);
-        $orderDetailModel = $this->model('OrderDetailModel');
+        $orderDetailModel = new OrderDetailModel();
         $details = $orderDetailModel->getOrderDetails($orderId);
 
         // attach provider info per detail
-        $productModel = $this->model('ProductModel');
-        $nccModel = $this->model('NhaCungCapModel');
+        $productModel = new ProductModel();
+        $nccModel = new NhaCungCapModel();
         foreach ($details as &$d) {
             if (!empty($d['idSP'])) {
                 $prod = $productModel->find('sp', $d['idSP']);

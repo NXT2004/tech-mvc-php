@@ -16,7 +16,7 @@ class Auth extends Controller
      */
     private function sendMail($to, $subject, $body)
     {
-        require_once __DIR__ . '/../vendor/autoload.php';
+        require_once __DIR__ . '/../app/composer_autoload.php';
         $mail = new PHPMailer(true);
         try {
             $mail->CharSet = 'UTF-8';
@@ -67,7 +67,7 @@ class Auth extends Controller
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = isset($_POST['email']) ? trim($_POST['email']) : '';
             $password = isset($_POST['password']) ? $_POST['password'] : '';
-            $userModel = $this->model('UserModel');
+            $userModel = new UserModel();
             $user = $userModel->findByEmail($email);
             if (!$user or !password_verify($password, $user['password'])) {
                 $error = 'Tài khoản hoặc mật khẩu không đúng.';
@@ -90,7 +90,7 @@ class Auth extends Controller
             $_SESSION['user'] = ['id' => $user['id'], 'username' => $user['username'], 'email' => $user['email']];
 
             // Merge cart: if session (guest) cart exists and DB cart empty -> persist session cart to DB
-            $cartModel = $this->model('CartModel');
+            $cartModel = new CartModel();
             $dbCart = $cartModel->getCartItemsByUser($user['id']);
             $sessionCart = isset($_SESSION['cart']) ? $_SESSION['cart'] : [];
             if (!empty($sessionCart) && empty($dbCart)) {
@@ -135,7 +135,7 @@ class Auth extends Controller
             $email = isset($_POST['email']) ? trim($_POST['email']) : '';
             $password = isset($_POST['password']) ? $_POST['password'] : '';
 
-            $userModel = $this->model('UserModel');
+            $userModel = new UserModel();
             if ($userModel->emailExists($email)) {
                 $error = 'Email đã được sử dụng.';
                 require_once './views/home.php';
@@ -171,7 +171,7 @@ class Auth extends Controller
         $email = isset($_GET['email']) ? trim($_GET['email']) : '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $token = isset($_POST['token']) ? trim($_POST['token']) : '';
-            $userModel = $this->model('UserModel');
+            $userModel = new UserModel();
             $user = $userModel->verify($token);
             if (!$user) {
                 $error = 'Mã xác thực không hợp lệ hoặc đã dùng.';
@@ -183,7 +183,7 @@ class Auth extends Controller
             $_SESSION['user'] = ['id' => $user['id'], 'username' => $user['username'], 'email' => $user['email']];
 
             // Merge cart after verification similar to login
-            $cartModel = $this->model('CartModel');
+            $cartModel = new CartModel();
             $dbCart = $cartModel->getCartItemsByUser($user['id']);
             $sessionCart = isset($_SESSION['cart']) ? $_SESSION['cart'] : [];
             if (!empty($sessionCart) && empty($dbCart)) {
@@ -209,7 +209,7 @@ class Auth extends Controller
         if (session_status() === PHP_SESSION_NONE) session_start();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = isset($_POST['email']) ? trim($_POST['email']) : '';
-            $userModel = $this->model('UserModel');
+            $userModel = new UserModel();
             $user = $userModel->findByEmail($email);
             if (!$user) {
                 $error = 'Không tìm thấy tài khoản với email này.';
@@ -243,7 +243,7 @@ class Auth extends Controller
             header('Location: ' . APP_URL . '/Home/show');
             exit;
         }
-        $userModel = $this->model('UserModel');
+        $userModel = new UserModel();
         $user = $userModel->findByToken($token);
         if (!$user) {
             require_once './views/home.php';

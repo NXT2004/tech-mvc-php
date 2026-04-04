@@ -11,7 +11,7 @@ class Product extends Controller
     public function show()
     {
         $this->requireAdminRole([1,2]);
-        $obj = $this->model("ProductModel");
+        $obj = new ProductModel();
         $keyword = isset($_GET['q']) ? trim($_GET['q']) : '';
         $catFilter = isset($_GET['cat']) ? $_GET['cat'] : null;
         $supplierFilter = isset($_GET['supplier']) ? $_GET['supplier'] : null;
@@ -22,12 +22,12 @@ class Product extends Controller
         $createdTo = isset($_GET['created_to']) ? $_GET['created_to'] : null;
         $res = $obj->search($keyword, $catFilter, null, null, $sort, $page, $perPage, $supplierFilter, false, $createdFrom, $createdTo);
         $data = $res['data'];
-        $typeObj = $this->model("ProductTypeModel");
+        $typeObj = new ProductTypeModel();
         $productTypes = $typeObj->getAllTypes();
-        $nccObj = $this->model('NhaCungCapModel');
+        $nccObj = new NhaCungCapModel();
         $providers = $nccObj->getAll();
         // Inventory data
-        $invModel = $this->model('InventoryModel');
+        $invModel = new InventoryModel();
         $lowStock = isset($_GET['low']) && $_GET['low'] == '1';
         $stockTable = $invModel->getStockTable($catFilter, $lowStock, 10);
         $histPage = isset($_GET['hist_page']) ? max(1, (int)$_GET['hist_page']) : 1;
@@ -87,7 +87,7 @@ class Product extends Controller
                     $hinhAnhPath = 'img/products/' . $fileName;
                 }
             }
-            $obj = $this->model("ProductModel");
+            $obj = new ProductModel();
             $createdAt = date('Y-m-d');
             $obj->insert(
                 $_POST["idLoaiSP"],
@@ -103,7 +103,7 @@ class Product extends Controller
                 isset($_POST['idNCC']) && $_POST['idNCC'] !== '' ? $_POST['idNCC'] : null
             );
             // sync inventory
-            $invModel = $this->model('InventoryModel');
+            $invModel = new InventoryModel();
             $invModel->setStock($_POST["id"], $_POST["soLuong"], 'init product');
         }
         header("Location: ?url=Product/show");
@@ -131,7 +131,7 @@ class Product extends Controller
                     $hinhAnhPath = 'img/products/' . $fileName;
                 }
             }
-            $obj = $this->model("ProductModel");
+            $obj = new ProductModel();
             $oldProduct = $obj->find('sp', $_POST["id"]);
             $obj->update(
                 $_POST["id"],
@@ -145,14 +145,14 @@ class Product extends Controller
                 $_POST["moTaSP"],
                 isset($_POST['idNCC']) && $_POST['idNCC'] !== '' ? $_POST['idNCC'] : null
             );
-            $invModel = $this->model('InventoryModel');
+            $invModel = new InventoryModel();
             $invModel->setStock($_POST["id"], $_POST["soLuong"], 'update product');
 
             // Gửi email cho người dùng đã lưu sản phẩm vào wishlist khi có khuyến mại mới
             $newKm = isset($_POST["khuyenMai"]) ? (int)$_POST["khuyenMai"] : 0;
             $oldKm = isset($oldProduct['khuyenMai']) ? (int)$oldProduct['khuyenMai'] : 0;
             if ($newKm > 0 && $newKm !== $oldKm) {
-                $wishlistModel = $this->model('WishlistModel');
+                $wishlistModel = new WishlistModel();
                 $watchers = $wishlistModel->getUsersWatchingProduct($_POST["id"]);
                 if (!empty($watchers)) {
                     $giaGoc = isset($_POST["giaXuat"]) ? (float)$_POST["giaXuat"] : 0;
@@ -186,7 +186,7 @@ class Product extends Controller
         $this->requireAdminRole([1,2]);
         if ($id !== null)
         {
-            $obj = $this->model("ProductModel");
+            $obj = new ProductModel();
             $obj->deleteWithRelations($id);
         }
         header("Location: ?url=Product/show");
