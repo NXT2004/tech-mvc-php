@@ -1,16 +1,22 @@
 <?php
-require_once __DIR__ . "/../app/config.php";
 
 class Controller
 {
     /**
-     * Load model và trả về instance
+     * Transitional model factory until controllers instantiate concrete models directly.
      * @param string $model
      * @return object
      */
     public function model($model)
     {
-        require_once "./models/{$model}.php";
+        if (!is_string($model) || preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $model) !== 1) {
+            throw new InvalidArgumentException('Invalid model class name requested.');
+        }
+
+        if (!class_exists($model)) {
+            throw new RuntimeException(sprintf('Model class "%s" was not found.', $model));
+        }
+
         return new $model();
     }
 
@@ -22,7 +28,17 @@ class Controller
      */
     public function view($view, $data=array())
     {
-        require_once "./views/{$view}.php";
+        $normalizedView = trim((string)$view, "/\\");
+        if ($normalizedView === '' || strpos($normalizedView, '..') !== false) {
+            throw new InvalidArgumentException('Invalid view requested.');
+        }
+
+        $viewFile = __DIR__ . '/../views/' . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $normalizedView) . '.php';
+        if (!is_file($viewFile)) {
+            throw new RuntimeException(sprintf('View "%s" was not found.', $normalizedView));
+        }
+
+        require $viewFile;
     }
 
     // ...helper methods for session and CSRF...
