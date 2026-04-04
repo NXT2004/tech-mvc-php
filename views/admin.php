@@ -7,6 +7,8 @@ $admin = $layout['admin'] ?? null;
 $roleLabel = $layout['roleLabel'] ?? 'Thành viên';
 $logicSteps = $layout['logicSteps'] ?? [];
 $currentPage = $layout['currentPage'] ?? $page;
+
+require __DIR__ . '/back/components/pagination.php';
 ?>
 <!DOCTYPE html>
 <html lang="vi">

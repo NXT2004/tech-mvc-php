@@ -1,7 +1,4 @@
 <?php
-require_once __DIR__ . '/../../app/config.php';
-require_once __DIR__ . '/components/pagination.php';
-
 $productTypes = $data["productTypeData"] ?? [];
 $keyword = $data["keyword"] ?? '';
 $total = $data["total"] ?? count($productTypes);

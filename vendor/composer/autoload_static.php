@@ -23,6 +23,7 @@ class ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba
     public static $classMap = array (
         'Admin' => __DIR__ . '/../..' . '/controllers/Admin.php',
         'AdminUrlHelper' => __DIR__ . '/../..' . '/app/AdminUrlHelper.php',
+        'AdminViewHelper' => __DIR__ . '/../..' . '/app/AdminViewHelper.php',
         'App' => __DIR__ . '/../..' . '/app/App.php',
         'Auth' => __DIR__ . '/../..' . '/controllers/Auth.php',
         'BackAuth' => __DIR__ . '/../..' . '/controllers/BackAuth.php',

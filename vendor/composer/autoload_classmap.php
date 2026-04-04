@@ -8,6 +8,7 @@ $baseDir = dirname($vendorDir);
 return array(
     'Admin' => $baseDir . '/controllers/Admin.php',
     'AdminUrlHelper' => $baseDir . '/app/AdminUrlHelper.php',
+    'AdminViewHelper' => $baseDir . '/app/AdminViewHelper.php',
     'App' => $baseDir . '/app/App.php',
     'Auth' => $baseDir . '/controllers/Auth.php',
     'BackAuth' => $baseDir . '/controllers/BackAuth.php',

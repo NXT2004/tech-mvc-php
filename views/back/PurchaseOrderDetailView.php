@@ -1,16 +1,5 @@
 <?php
 $po = $data['purchaseOrder'] ?? null;
-if (!function_exists('label_po_status')) {
-    function label_po_status($status) {
-        $map = [
-            'draft' => 'Nháp',
-            'ordered' => 'Đã đặt',
-            'received' => 'Đã nhận',
-            'cancelled' => 'Đã hủy'
-        ];
-        return $map[$status] ?? $status;
-    }
-}
 if (!$po) {
     echo "<div class='alert alert-danger'>Không tìm thấy đơn hàng nhập.</div>";
     return;
@@ -27,7 +16,7 @@ if (!$po) {
             <p><strong>Nhà cung cấp:</strong> <?= htmlspecialchars($po['tenNCC'] ?? $po['supplier_id']) ?></p>
             <p><strong>Ngày đặt:</strong> <?= htmlspecialchars($po['order_date']) ?></p>
             <p><strong>Ngày nhận dự kiến:</strong> <?= htmlspecialchars($po['expected_date'] ?? '') ?></p>
-            <p><strong>Trạng thái:</strong> <?= htmlspecialchars(label_po_status($po['status'] ?? '')) ?></p>
+            <p><strong>Trạng thái:</strong> <?= htmlspecialchars(AdminViewHelper::labelPurchaseOrderStatus($po['status'] ?? '')) ?></p>
             <p><strong>Tổng tiền:</strong> <?= number_format($po['total_amount'] ?? 0, 0, ',', '.') ?>đ</p>
             <?php if (!empty($po['note'])): ?>
                 <p><strong>Ghi chú:</strong> <?= nl2br(htmlspecialchars($po['note'])) ?></p>
@@ -44,7 +33,7 @@ if (!$po) {
             <div class="col-auto">
                 <select name="status" class="form-select">
                     <?php foreach (['draft','ordered','received','cancelled'] as $st): ?>
-                        <option value="<?= $st ?>" <?= ($po['status'] === $st) ? 'selected' : '' ?>><?= label_po_status($st) ?></option>
+                        <option value="<?= $st ?>" <?= ($po['status'] === $st) ? 'selected' : '' ?>><?= AdminViewHelper::labelPurchaseOrderStatus($st) ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>

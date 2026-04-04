@@ -1,28 +1,4 @@
 <?php
-require_once __DIR__ . '/../../app/config.php';
-require_once __DIR__ . '/components/pagination.php';
-if (!function_exists('label_order_status')) {
-    function label_order_status($status) {
-        $map = [
-            'requesting' => 'Chờ xử lý',
-            'shipping' => 'Đang giao',
-            'done' => 'Hoàn tất',
-            'cancelled' => 'Đã hủy'
-        ];
-        return $map[$status] ?? $status;
-    }
-}
-if (!function_exists('label_po_status')) {
-    function label_po_status($status) {
-        $map = [
-            'draft' => 'Nháp',
-            'ordered' => 'Đã đặt',
-            'received' => 'Đã nhận',
-            'cancelled' => 'Đã hủy'
-        ];
-        return $map[$status] ?? $status;
-    }
-}
 
 $orders = $data['orders'] ?? [];
 $total = $data['total'] ?? 0;
@@ -71,10 +47,10 @@ $poTo = $filters['po_to'] ?? '';
                 <div class="col-md-2">
                     <select name="status" class="form-select">
                         <option value="" <?= $statusFilter === '' ? 'selected' : '' ?>>Tất cả trạng thái</option>
-                        <option value="requesting" <?= $statusFilter === 'requesting' ? 'selected' : '' ?>><?= label_order_status('requesting') ?></option>
-                        <option value="shipping" <?= $statusFilter === 'shipping' ? 'selected' : '' ?>><?= label_order_status('shipping') ?></option>
-                        <option value="done" <?= $statusFilter === 'done' ? 'selected' : '' ?>><?= label_order_status('done') ?></option>
-                        <option value="cancelled" <?= $statusFilter === 'cancelled' ? 'selected' : '' ?>><?= label_order_status('cancelled') ?></option>
+                        <option value="requesting" <?= $statusFilter === 'requesting' ? 'selected' : '' ?>><?= AdminViewHelper::labelOrderStatus('requesting') ?></option>
+                        <option value="shipping" <?= $statusFilter === 'shipping' ? 'selected' : '' ?>><?= AdminViewHelper::labelOrderStatus('shipping') ?></option>
+                        <option value="done" <?= $statusFilter === 'done' ? 'selected' : '' ?>><?= AdminViewHelper::labelOrderStatus('done') ?></option>
+                        <option value="cancelled" <?= $statusFilter === 'cancelled' ? 'selected' : '' ?>><?= AdminViewHelper::labelOrderStatus('cancelled') ?></option>
                     </select>
                 </div>
                 <div class="col-md-2">
@@ -120,15 +96,15 @@ $poTo = $filters['po_to'] ?? '';
                                     <td><?= htmlspecialchars($o['email']) ?></td>
                                     <td><?= number_format($o['tongTien'],0,',','.') ?>đ</td>
                                     <td><?= htmlspecialchars($o['created_at']) ?></td>
-                                    <td><?= htmlspecialchars(label_order_status($o['info'] ?? '')) ?></td>
+                                    <td><?= htmlspecialchars(AdminViewHelper::labelOrderStatus($o['info'] ?? '')) ?></td>
                                     <td>
                                         <form method="post" action="<?= APP_URL ?>/Order/updateInfo" class="d-inline">
                                             <input type="hidden" name="order_id" value="<?= htmlspecialchars($o['id']) ?>">
                                             <select name="info" aria-label="Trạng thái đơn" class="form-select form-select-sm d-inline" style="width:auto;display:inline-block;">
-                                                <option value="requesting" <?= ($o['info'] ?? '') == 'requesting' ? 'selected' : '' ?>><?= label_order_status('requesting') ?></option>
-                                                <option value="shipping" <?= ($o['info'] ?? '') == 'shipping' ? 'selected' : '' ?>><?= label_order_status('shipping') ?></option>
-                                                <option value="done" <?= ($o['info'] ?? '') == 'done' ? 'selected' : '' ?>><?= label_order_status('done') ?></option>
-                                                <option value="cancelled" <?= ($o['info'] ?? '') == 'cancelled' ? 'selected' : '' ?>><?= label_order_status('cancelled') ?></option>
+                                                <option value="requesting" <?= ($o['info'] ?? '') == 'requesting' ? 'selected' : '' ?>><?= AdminViewHelper::labelOrderStatus('requesting') ?></option>
+                                                <option value="shipping" <?= ($o['info'] ?? '') == 'shipping' ? 'selected' : '' ?>><?= AdminViewHelper::labelOrderStatus('shipping') ?></option>
+                                                <option value="done" <?= ($o['info'] ?? '') == 'done' ? 'selected' : '' ?>><?= AdminViewHelper::labelOrderStatus('done') ?></option>
+                                                <option value="cancelled" <?= ($o['info'] ?? '') == 'cancelled' ? 'selected' : '' ?>><?= AdminViewHelper::labelOrderStatus('cancelled') ?></option>
                                             </select>
                                             <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
                                         </form>
@@ -163,7 +139,7 @@ $poTo = $filters['po_to'] ?? '';
                             <select name="po_status" class="form-select">
                                 <option value="" <?= $poStatus === '' ? 'selected' : '' ?>>Tất cả trạng thái</option>
                                 <?php foreach (['draft','ordered','received','cancelled'] as $st): ?>
-                                    <option value="<?= $st ?>" <?= $poStatus === $st ? 'selected' : '' ?>><?= label_po_status($st) ?></option>
+                                    <option value="<?= $st ?>" <?= $poStatus === $st ? 'selected' : '' ?>><?= AdminViewHelper::labelPurchaseOrderStatus($st) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -211,14 +187,14 @@ $poTo = $filters['po_to'] ?? '';
                                     <td><?= htmlspecialchars($po['order_date']) ?></td>
                                     <td><?= htmlspecialchars($po['expected_date'] ?? '') ?></td>
                                     <td><?= number_format($po['total_amount'] ?? 0, 0, ',', '.') ?>đ</td>
-                                    <td><?= htmlspecialchars(label_po_status($po['status'] ?? '')) ?></td>
+                                    <td><?= htmlspecialchars(AdminViewHelper::labelPurchaseOrderStatus($po['status'] ?? '')) ?></td>
                                     <td class="d-flex gap-2">
                                         <a class="btn btn-sm btn-secondary" href="<?= APP_URL ?>/PurchaseOrder/detail/<?= htmlspecialchars($po['id']) ?>">Xem</a>
                                         <form method="post" action="<?= APP_URL ?>/PurchaseOrder/updateStatus" class="d-flex gap-1">
                                             <input type="hidden" name="po_id" value="<?= htmlspecialchars($po['id']) ?>">
                                             <select name="status" class="form-select form-select-sm">
                                                 <?php foreach (['draft','ordered','received','cancelled'] as $st): ?>
-                                                    <option value="<?= $st ?>" <?= ($po['status'] === $st) ? 'selected' : '' ?>><?= label_po_status($st) ?></option>
+                                                    <option value="<?= $st ?>" <?= ($po['status'] === $st) ? 'selected' : '' ?>><?= AdminViewHelper::labelPurchaseOrderStatus($st) ?></option>
                                                 <?php endforeach; ?>
                                             </select>
                                             <button class="btn btn-sm btn-primary" type="submit">Lưu</button>

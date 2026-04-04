@@ -1,7 +1,4 @@
 <?php
-require_once __DIR__ . '/../../app/config.php';
-require_once __DIR__ . '/components/pagination.php';
-
 $nccList = $data['nccData'] ?? [];
 $filters = $data['filters'] ?? [];
 $keyword = $filters['keyword'] ?? '';

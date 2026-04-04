@@ -1,7 +1,4 @@
 <?php
-require_once __DIR__ . '/../../app/config.php';
-require_once __DIR__ . '/components/pagination.php';
-
 $activeTab = $data['active_tab'] ?? 'feedback';
 $feedbackTab = $data['feedback_tab'] ?? 'list';
 

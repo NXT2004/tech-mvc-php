@@ -1,6 +1,5 @@
 <?php
 if (!isset($data)) $data = [];
-require_once __DIR__ . '/../../../app/config.php';
 $error = $data['error'] ?? null;
 $username = $data['username'] ?? '';
 ?>

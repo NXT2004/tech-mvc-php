@@ -1,6 +1,4 @@
 ﻿<?php
-require_once __DIR__ . '/../../app/config.php';
-
 $modules = $data['modules'] ?? [];
 $products = $data['products'] ?? [];
 $posts = $data['posts'] ?? [];

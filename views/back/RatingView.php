@@ -1,7 +1,4 @@
 <?php
-require_once __DIR__ . '/../../app/config.php';
-require_once __DIR__ . '/components/pagination.php';
-
 $ratings = $data['ratings'] ?? [];
 $total = isset($data['total']) ? (int)$data['total'] : 0;
 $page_num = isset($data['page_num']) ? (int)$data['page_num'] : 1;

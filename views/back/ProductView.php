@@ -1,17 +1,4 @@
 ﻿<?php
-require_once __DIR__ . '/../../app/config.php';
-require_once __DIR__ . '/components/pagination.php';
-if (!function_exists('label_inventory_change')) {
-    function label_inventory_change($type) {
-        $map = [
-            'adjust' => 'Điều chỉnh',
-            'export' => 'Xuất kho',
-            'import' => 'Nhập kho'
-        ];
-        return $map[$type] ?? $type;
-    }
-}
-
 $productTypes = $data["productTypes"] ?? [];
 $products = $data["productData"] ?? [];
 $providers = $data["providers"] ?? [];
@@ -330,7 +317,7 @@ $total = $filters['total'] ?? count($products);
                                     <select name="hist_type" class="form-select">
                                         <option value="">-- Loại thay đổi --</option>
                                         <?php foreach (['adjust','export','import'] as $opt): ?>
-                                            <option value="<?= $opt ?>" <?= (isset($_GET['hist_type']) && $_GET['hist_type'] === $opt) ? 'selected' : '' ?>><?= label_inventory_change($opt) ?></option>
+                                            <option value="<?= $opt ?>" <?= (isset($_GET['hist_type']) && $_GET['hist_type'] === $opt) ? 'selected' : '' ?>><?= AdminViewHelper::labelInventoryChange($opt) ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
@@ -364,7 +351,7 @@ $total = $filters['total'] ?? count($products);
                                             <tr>
                                                 <td><?= htmlspecialchars($log['created_at']) ?></td>
                                                 <td><?= htmlspecialchars($log['tenSP'] ?? $log['product_id']) ?></td>
-                                                <td><?= htmlspecialchars(label_inventory_change($log['change_type'] ?? '')) ?></td>
+                                                <td><?= htmlspecialchars(AdminViewHelper::labelInventoryChange($log['change_type'] ?? '')) ?></td>
                                                 <td><?= htmlspecialchars($log['quantity']) ?></td>
                                                 <td><?= htmlspecialchars($log['note'] ?? '') ?></td>
                                             </tr>

@@ -1,5 +1,4 @@
 ﻿<?php
-require_once __DIR__ . '/../../app/config.php';
 if (session_status() === PHP_SESSION_NONE) session_start();
 $suppliers = $data['suppliers'] ?? [];
 $productTypes = $data['productTypes'] ?? [];

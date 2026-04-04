@@ -7,8 +7,6 @@ $filters = $data['filters'] ?? [];
 $keyword = $filters['keyword'] ?? '';
 $status = $filters['status'] ?? '';
 $sort = $filters['sort'] ?? 'start_desc';
-require_once __DIR__ . '/../../app/config.php';
-require_once __DIR__ . '/components/pagination.php';
 ?>
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h3 class="mb-0">Chương trình khuyến mại</h3>

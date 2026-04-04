@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../app/config.php';
 $order = $data['order'] ?? null;
 $details = $data['details'] ?? [];
 ?>

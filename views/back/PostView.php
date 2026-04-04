@@ -1,7 +1,4 @@
 ﻿<?php
-require_once __DIR__ . '/../../app/config.php';
-require_once __DIR__ . '/components/pagination.php';
-
 $posts = $data["postData"] ?? [];
 $total = $data['total'] ?? count($posts);
 $page = $data['page_num'] ?? 1;
