@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . "/../models/BaseModel.php";
 class NhaCungCapModel extends BaseModel
 {
     // Keep specific helpers but match BaseModel method signatures where required

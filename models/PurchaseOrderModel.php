@@ -1,6 +1,4 @@
 <?php
-require_once __DIR__ . "/../models/BaseModel.php";
-require_once __DIR__ . "/InventoryModel.php";
 
 class PurchaseOrderModel extends BaseModel
 {
