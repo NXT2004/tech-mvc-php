@@ -21,16 +21,60 @@ class ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba
     );
 
     public static $classMap = array (
+        'Admin' => __DIR__ . '/../..' . '/controllers/Admin.php',
+        'App' => __DIR__ . '/../..' . '/app/App.php',
+        'Auth' => __DIR__ . '/../..' . '/controllers/Auth.php',
+        'BackAuth' => __DIR__ . '/../..' . '/controllers/BackAuth.php',
+        'BaseModel' => __DIR__ . '/../..' . '/models/BaseModel.php',
+        'Cart' => __DIR__ . '/../..' . '/controllers/Cart.php',
+        'CartModel' => __DIR__ . '/../..' . '/models/CartModel.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'Controller' => __DIR__ . '/../..' . '/app/Controller.php',
+        'DB' => __DIR__ . '/../..' . '/app/DB.php',
+        'Discount' => __DIR__ . '/../..' . '/controllers/Discount.php',
+        'DiscountModel' => __DIR__ . '/../..' . '/models/DiscountModel.php',
+        'Feedback' => __DIR__ . '/../..' . '/controllers/Feedback.php',
+        'FeedbackModel' => __DIR__ . '/../..' . '/models/FeedbackModel.php',
+        'Home' => __DIR__ . '/../..' . '/controllers/Home.php',
+        'HomeModuleModel' => __DIR__ . '/../..' . '/models/HomeModuleModel.php',
+        'HomeSettingModel' => __DIR__ . '/../..' . '/models/HomeSettingModel.php',
+        'HomeSettings' => __DIR__ . '/../..' . '/controllers/HomeSettings.php',
+        'Info' => __DIR__ . '/../..' . '/controllers/Info.php',
+        'InfoPageModel' => __DIR__ . '/../..' . '/models/InfoPageModel.php',
+        'InventoryModel' => __DIR__ . '/../..' . '/models/InventoryModel.php',
+        'MailService' => __DIR__ . '/../..' . '/app/MailService.php',
+        'NhaCungCap' => __DIR__ . '/../..' . '/controllers/NhaCungCap.php',
+        'NhaCungCapModel' => __DIR__ . '/../..' . '/models/NhaCungCapModel.php',
+        'Order' => __DIR__ . '/../..' . '/controllers/Order.php',
+        'OrderDetailModel' => __DIR__ . '/../..' . '/models/OrderDetailModel.php',
+        'OrderModel' => __DIR__ . '/../..' . '/models/OrderModel.php',
+        'Parsedown' => __DIR__ . '/../..' . '/app/libraries/Parsedown.php',
+        'Post' => __DIR__ . '/../..' . '/controllers/Post.php',
+        'PostModel' => __DIR__ . '/../..' . '/models/PostModel.php',
+        'Product' => __DIR__ . '/../..' . '/controllers/Product.php',
+        'ProductModel' => __DIR__ . '/../..' . '/models/ProductModel.php',
+        'ProductType' => __DIR__ . '/../..' . '/controllers/ProductType.php',
+        'ProductTypeModel' => __DIR__ . '/../..' . '/models/ProductTypeModel.php',
+        'PurchaseOrder' => __DIR__ . '/../..' . '/controllers/PurchaseOrder.php',
+        'PurchaseOrderModel' => __DIR__ . '/../..' . '/models/PurchaseOrderModel.php',
+        'Rating' => __DIR__ . '/../..' . '/controllers/Rating.php',
+        'RatingModel' => __DIR__ . '/../..' . '/models/RatingModel.php',
+        'Search' => __DIR__ . '/../..' . '/controllers/Search.php',
+        'Stats' => __DIR__ . '/../..' . '/controllers/Stats.php',
+        'User' => __DIR__ . '/../..' . '/controllers/User.php',
+        'UserModel' => __DIR__ . '/../..' . '/models/UserModel.php',
+        'Wishlist' => __DIR__ . '/../..' . '/controllers/Wishlist.php',
+        'WishlistModel' => __DIR__ . '/../..' . '/models/WishlistModel.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
-        return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba::$classMap;
+        return static function () use ($loader) {
+            foreach (ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba::$prefixDirsPsr4 as $prefix => $dirs) {
+                $loader->setPsr4($prefix, $dirs);
+            }
 
-        }, null, ClassLoader::class);
+            $loader->addClassMap(ComposerStaticInit94c96dbad66f3b661f2a90841d0bc0ba::$classMap);
+        };
     }
 }
