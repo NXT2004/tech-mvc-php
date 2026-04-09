@@ -218,9 +218,14 @@ if (!function_exists('render_footer')) {
         </footer>
 
         <script src="<?= APP_BASE ?>/public/js/bootstrap.bundle.min.js"></script>
-        </body>
-        </html>
-        <?php
+
+        <script>
+        (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="PnOlq4jklE5nxvO9S_7ZU";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+        </script>
+        
+    </body>
+    </html>
+    <?php
     }
 }
 ?>
@@ -301,9 +306,22 @@ if (!function_exists('render_footer')) {
             letter-spacing: 0.1px;
         }
 
-        @media (max-width: 767.98px) {
-            .top-header .slogan { font-size: 0.85rem; }
-        }
+    @media (max-width: 767.98px) {
+                .top-header .slogan { font-size: 0.85rem; }
+            }
+            
+            /* --- THÊM ĐOẠN NÀY ĐỂ SỬA LỖI GIỎ HÀNG --- */
+            .btn-cart-container {
+                position: relative !important;
+                display: inline-flex !important;
+            }
+            .badge-cart-fixed {
+                position: absolute !important;
+                top: 0 !important;
+                right: 0 !important;
+                transform: translate(50%, -50%) !important;
+                z-index: 10 !important;
+            }
     </style>
 
     <script type="application/ld+json"><?= json_encode($organizationSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?></script>
@@ -409,9 +427,9 @@ if (!function_exists('render_footer')) {
                     </div>
                 <?php endif; ?>
 
-                <a href="<?= APP_URL ?>/Cart/show" class="btn btn-outline-light position-relative">
+                <a href="<?= APP_URL ?>/Cart/show" class="btn btn-outline-light btn-cart-container">
                     Giỏ hàng
-                    <span class="badge bg-danger position-absolute top-0 start-100 translate-middle" style="font-size:0.75rem;">
+                    <span class="badge bg-danger badge-cart-fixed" style="font-size:0.75rem;">
                         <?= $cartCount ?>
                     </span>
                 </a>
