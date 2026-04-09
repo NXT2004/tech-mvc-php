@@ -46,12 +46,14 @@ Ghi chú cho người phát triển:
 - Kiểm tra `composer.json` nếu cần cập nhật dependency.
 - Các controller chính nằm trong `controllers/`, model tương ứng trong `models/`.
 
------------------Tài khoản quản trị mặc định--------------
+-------------Tài khoản quản trị mặc định--------------
+
 Tài khoản admin:
 - Username: admin
 - Password: 123456
 
-------------Cách dùng và chạy code==================
+------------Cách dùng và chạy code---------------------
+
 1. Import sql/db.sql trong database vào MySQL để tạo cơ sở dữ liệu và các bảng.
 2. Chỉnh sửa cấu hình DB trong app/DB.php nếu cần.
 -> Chỉnh sửa dữ liệu config(vnpay-app), config(app) theo cá nhân khi mở file chạy code .
@@ -64,10 +66,11 @@ https://jolanda-playful-scarlette.ngrok-free.dev/wood-mvc-php/Admin/show
 http://localhost//wood-mvc-php/Home/show
 https://jolanda-playful-scarlette.ngrok-free.dev/wood-mvc-php/Home/show
 
-------------Các công nghệ hỗ trợ dự án xây dựng website----------------
+----------Các công nghệ hỗ trợ dự án xây dựng website------------
+
 A. Web Xampp: http://localhost/phpmyadmin
 B. web id store: https://myaccount.google.com/apppasswords
 C. web ngrok: https://dashboard.ngrok.com/
 D. web testvnpay: https://sandbox.vnpayment.vn/devreg/
 
-=============================================================================
+==========================================================

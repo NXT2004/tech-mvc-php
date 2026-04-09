@@ -71,8 +71,8 @@ if (php_sapi_name() === 'cli' || (isset($_SERVER['HTTP_HOST']) && php_sapi_name(
 define('SMTP_HOST', 'smtp.gmail.com');
 define('SMTP_PORT', 587);
 define('SMTP_USER', 'xuantu6824@gmail.com');
-define('SMTP_PASS', 'nvax jrhx lhlx whjq');
+define('SMTP_PASS', 'vueh zdxw lelw ojlz');
 define('SMTP_SECURE', 'tls');
 define('MAIL_FROM', 'info@mail.com');
-define('MAIL_FROM_NAME', 'TechCome Shop');
+define('MAIL_FROM_NAME', 'WoodFlow Shop');
 
